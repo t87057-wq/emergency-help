@@ -645,23 +645,30 @@
   var ringOuter = document.getElementById('ringOuter');
   var holdTimer = null, countInterval = null, sending = false;
 
+  function smsHref(msg) {
+    var nums = [];
+    for (var i = 0; i < 3; i++) { var ph = clean(cfg.phones[i]); if (ph) nums.push(ph); }
+    if (!nums.length) return '';
+    var sep = /iPhone|iPad|iPod/.test(navigator.userAgent) ? '&' : '?';
+    return 'sms:' + nums.join(',') + sep + 'body=' + encodeURIComponent(msg);
+  }
+
   function resultSheet(ok, p, msg) {
-    var smsBtns = '';
-    for (var i = 0; i < 3; i++) {
-      var ph = clean(cfg.phones[i]);
-      if (ph) {
-        var sep = /iPhone|iPad|iPod/.test(navigator.userAgent) ? '&' : '?';
-        smsBtns += '<a class="x-btn x-green" href="sms:' + ph + sep + 'body=' + encodeURIComponent(msg) + '">' + ROLES[i] + '에게 문자로도 보내기</a>';
-      }
-    }
+    var href = smsHref(msg);
     var title = ok ? (cfg.practice ? '연습 알림을 보냈어요' : '도움 요청을 보냈어요') : '알림을 못 보냈어요';
-    var desc = ok ? '보호자가 알림을 받으면 내 위치를 볼 수 있어요.' : '인터넷이 느려요. 아래 버튼으로 문자나 전화를 해요.';
+    var desc = ok ? '보호자 폰에 알림이 갔어요. 위치도 같이 보냈어요.' : '인터넷이 느려요. 아래 문자 버튼을 눌러요.';
     if (!p) desc += ' 내 위치는 아직 못 찾았어요.';
     openSheet(
-      '<h2>' + title + '</h2><p>' + desc + '</p>' + smsBtns +
-      (cfg.practice ? '' : '<a class="x-btn x-red" href="tel:112">112에 전화하기</a>') +
+      '<h2>' + title + '</h2><p>' + desc + '</p>' +
+      (href ? '<a class="x-btn ' + (ok ? 'x-green' : 'x-red') + '" id="xSms" href="' + href + '">문자도 한 번에 보내기</a>' : '') +
+      (p ? '<p>내 위치: ' + p.lat.toFixed(5) + ', ' + p.lng.toFixed(5) + ' (신고할 때 말해 줘요)</p>' : '') +
+      (cfg.practice
+        ? '<p>연습 모드라서 112·119 버튼은 숨겨 두었어요. 설정에서 연습 모드를 끄면 나와요.</p>'
+        : '<div style="display:flex;gap:10px"><a class="x-btn x-red" href="tel:112">112 경찰</a><a class="x-btn x-red" href="tel:119">119 구급·소방</a></div>') +
       '<button class="x-btn x-ghost" id="xClose">닫기</button>');
     $('#xClose').onclick = closeSheet;
+    /* 알림이 실패했을 때는 문자 앱을 바로 열어 줘요 (폰이 허용하면) */
+    if (!ok && href) { try { $('#xSms').click(); } catch (e) {} }
   }
 
   function sendHelp() {
