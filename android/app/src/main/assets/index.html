@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>긴급 도움 앱</title>
+<meta name="apple-mobile-web-app-title" content="긴급 도움 앱">
+<meta name="application-name" content="긴급 도움 앱">
+<meta name="theme-color" content="#dc2626">
+<meta property="og:title" content="긴급 도움 앱">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="긴급 도움 앱">
+<meta property="og:description" content="꾹 눌러서 도움을 불러요">
+<meta property="og:url" content="https://t87057-wq.github.io/emergency-help/">
+<meta property="og:image" content="https://t87057-wq.github.io/emergency-help/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="description" content="꾹 눌러서 도움을 불러요">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+    background-color: #eef1f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  .app-screen {
+    width: 100%;
+    max-width: 420px;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #f7f9fb 0%, #ffffff 42%, #f2f4f8 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px 18px 28px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    position: relative;
+  }
+
+  /* 1. 상단 위치 배지 */
+  .top-status {
+    display: flex;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  .location-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #eefbf3;
+    border: 1.5px solid #a6e3be;
+    color: #166534;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    box-shadow: 0 2px 6px rgba(22, 163, 74, 0.08);
+  }
+
+  /* 2. 상단 지도 카드 */
+  .map-box {
+    width: 100%;
+    height: 138px;
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    background-color: #e9edf2;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.07);
+    margin-bottom: 22px;
+  }
+
+  .map-box svg.map-bg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .pin-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -62%);
+    filter: drop-shadow(0 4px 6px rgba(220, 38, 38, 0.35));
+  }
+
+  /* 3. 메인 안내 문구 */
+  .title-group {
+    text-align: center;
+    margin-bottom: 14px;
+  }
+
+  .title-main {
+    font-size: 27px;
+    font-weight: 800;
+    color: #111827;
+    letter-spacing: -0.7px;
+    margin-bottom: 6px;
+  }
+
+  .title-sub {
+    font-size: 15.5px;
+    font-weight: 500;
+    color: #4b5563;
+    letter-spacing: -0.3px;
+  }
+
+  /* 4. 중앙 메탈릭 긴급 버튼 + 동심원 링 */
+  .sos-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 6px 0 18px;
+  }
+
+  .ring-outer {
+    width: 248px;
+    height: 248px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(220, 38, 38, 0.14);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+  }
+
+  .ring-inner {
+    width: 224px;
+    height: 224px;
+    border-radius: 50%;
+    border: 2px solid rgba(220, 38, 38, 0.26);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sos-metal-btn {
+    width: 198px;
+    height: 198px;
+    border-radius: 50%;
+    border: 3px solid #991b1b;
+    background:
+      radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.32) 0%, transparent 45%),
+      radial-gradient(circle at 75% 80%, rgba(255, 255, 255, 0.18) 0%, transparent 40%),
+      conic-gradient(
+        from 20deg,
+        #7f1d1d 0deg,
+        #dc2626 55deg,
+        #991b1b 110deg,
+        #ef4444 175deg,
+        #7f1d1d 235deg,
+        #dc2626 300deg,
+        #7f1d1d 360deg
+      );
+    box-shadow:
+      0 14px 26px rgba(153, 27, 27, 0.36),
+      0 0 0 4px #fca5a5,
+      inset 0 3px 6px rgba(255, 255, 255, 0.55),
+      inset 0 -6px 12px rgba(69, 10, 10, 0.7);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+
+  .sos-metal-btn::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.28);
+    pointer-events: none;
+  }
+
+  .sos-metal-btn:active,
+  .sos-metal-btn.holding {
+    transform: scale(0.95);
+    box-shadow:
+      0 6px 14px rgba(153, 27, 27, 0.42),
+      0 0 0 4px #f87171,
+      inset 0 5px 12px rgba(69, 10, 10, 0.8);
+  }
+
+  .sos-megaphone {
+    width: 54px;
+    height: 54px;
+    margin-bottom: 6px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+  }
+
+  .sos-text {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+  }
+
+  .hold-feedback {
+    height: 20px;
+    margin-top: 10px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #dc2626;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .hold-feedback.show {
+    opacity: 1;
+  }
+
+  /* 5. 하단 3열 보호자 / 복지사 카드 */
+  .contact-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .person-card {
+    border-radius: 16px;
+    padding: 13px 6px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    transition: transform 0.15s ease;
+    box-shadow: 0 5px 14px rgba(15, 23, 42, 0.08);
+  }
+
+  .person-card:active {
+    transform: scale(0.96);
+  }
+
+  .card-p1 {
+    background: linear-gradient(180deg, #df7b50 0%, #f6d5c3 46%, #fbf0ea 100%);
+    border: 1.5px solid #e8b49a;
+  }
+
+  .card-p2 {
+    background: linear-gradient(180deg, #2d9c81 0%, #c6ebe1 46%, #e7f6f2 100%);
+    border: 1.5px solid #96d4c4;
+  }
+
+  .card-p3 {
+    background: linear-gradient(180deg, #6153a3 0%, #d8d3ee 46%, #efedf8 100%);
+    border: 1.5px solid #b8afe0;
+  }
+
+  .avatar-box {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    margin-bottom: 9px;
+  }
+
+  .avatar-ring {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 2.5px solid rgba(255, 255, 255, 0.92);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .status-badge {
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+
+  .badge-p1 { background-color: #d97043; }
+  .badge-p2 { background-color: #258d74; }
+  .badge-p3 { background-color: #544696; }
+
+  .person-name {
+    font-size: 16.5px;
+    font-weight: 800;
+    color: #111827;
+    letter-spacing: -0.4px;
+    margin-bottom: 4px;
+  }
+
+  .call-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .call-p1 { color: #b5532a; }
+  .call-p2 { color: #1c735e; }
+  .call-p3 { color: #473b82; }
+</style>
+</head>
+<body>
+
+<div class="app-screen">
+  <div>
+    <!-- 상단 위치 켜짐 배지 -->
+    <div class="top-status">
+      <div class="location-pill">
+        <svg width="14" height="16" viewBox="0 0 14 16" fill="none">
+          <path d="M7 0C3.134 0 0 3.134 0 7C0 11.9 7 16 7 16C7 16 14 11.9 14 7C14 3.134 10.866 0 7 0ZM7 9.5C5.619 9.5 4.5 8.381 4.5 7C4.5 5.619 5.619 4.5 7 4.5C8.381 4.5 9.5 5.619 9.5 7C9.5 8.381 8.381 9.5 7 9.5Z" fill="#22C55E"/>
+        </svg>
+        <span>내 위치 켜짐</span>
+      </div>
+    </div>
+
+    <!-- 파스텔 지도 카드 -->
+    <div class="map-box">
+      <svg class="map-bg" viewBox="0 0 400 140" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="140" fill="#eef1f5"/>
+        <path d="M95,-10 C85,45 60,95 30,150" stroke="#bae6fd" stroke-width="14" fill="none"/>
+        <polygon points="10,12 75,10 60,55 8,48" fill="#d9ead3"/>
+        <polygon points="285,12 388,10 392,68 295,74" fill="#d9ead3"/>
+        <polygon points="145,88 235,84 242,135 135,135" fill="#fef3c7"/>
+        <polygon points="315,85 390,82 392,135 310,135" fill="#e0f2fe"/>
+        <path d="M-10,66 L410,60" stroke="#ffffff" stroke-width="10"/>
+        <path d="M135,-10 L110,150" stroke="#ffffff" stroke-width="9"/>
+        <path d="M268,-10 L292,150" stroke="#ffffff" stroke-width="11"/>
+        <path d="M-10,20 L410,118" stroke="#fde68a" stroke-width="5.5"/>
+        <path d="M195,-10 L225,150" stroke="#ffffff" stroke-width="6"/>
+      </svg>
+      <div class="pin-container">
+        <svg width="36" height="44" viewBox="0 0 36 44" fill="none">
+          <path d="M18 0C8.059 0 0 8.059 0 18C0 31.5 18 44 18 44C18 44 36 31.5 36 18C36 8.059 27.941 0 18 0Z" fill="#EF4444"/>
+          <circle cx="18" cy="17" r="6.5" fill="#FFFFFF"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- 안내 문구 -->
+    <div class="title-group">
+      <h1 class="title-main">꾹 눌러서 도움을 불러요</h1>
+      <p class="title-sub">누르고 기다려요. 손을 떼면 멈춰요.</p>
+    </div>
+
+    <!-- 중앙 긴급 버튼 -->
+    <div class="sos-wrapper">
+      <div class="ring-outer" id="ringOuter">
+        <div class="ring-inner">
+          <button type="button" class="sos-metal-btn" id="sosBtn" aria-label="도와줘요 긴급 버튼">
+            <svg class="sos-megaphone" viewBox="0 0 54 54" fill="none">
+              <path d="M35 13L19 20.5H11C9.89543 20.5 9 21.3954 9 22.5V31.5C9 32.6046 9.89543 33.5 11 33.5H14.5L17.5 42H22L19.5 33.5L35 41V13Z" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M44 18V29" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/>
+              <circle cx="44" cy="36" r="2.2" fill="#FFFFFF"/>
+            </svg>
+            <span class="sos-text">도와줘요</span>
+          </button>
+        </div>
+      </div>
+      <div class="hold-feedback" id="holdFeedback">3초 후 긴급 호출이 전송됩니다...</div>
+    </div>
+  </div>
+
+  <!-- 하단 보호자 1, 보호자 2, 복지사 카드 -->
+  <div class="contact-row">
+    <!-- 보호자 1 -->
+    <a href="#" data-i="0" class="person-card card-p1">
+      <div class="avatar-box">
+        <div class="avatar-ring" style="background:#fce9dc;">
+          <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
+            <path d="M13 26C13 16 18.5 10.5 26 10.5C33.5 10.5 39 16 39 26V38H13V26Z" fill="#7D543E"/>
+            <path d="M14 47C14 39.5 19.5 35.5 26 35.5C32.5 35.5 38 39.5 38 47" fill="#E69B74"/>
+            <circle cx="26" cy="25" r="8.5" fill="#FCD6B8"/>
+            <path d="M17.5 23C20.5 19.5 23.5 17.5 26 15.5C28.5 17.5 31.5 19.5 34.5 23" stroke="#7D543E" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="23.2" cy="25" r="1.2" fill="#3E271B"/>
+            <circle cx="28.8" cy="25" r="1.2" fill="#3E271B"/>
+            <path d="M24 28.8C25 29.8 27 29.8 28 28.8" stroke="#B45309" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="status-badge badge-p1">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+            <path d="M8 1.5L3 3.5V7.5C3 10.8 5.1 13.8 8 14.5C10.9 13.8 13 10.8 13 7.5V3.5L8 1.5Z" stroke="white" stroke-width="1.5"/>
+            <path d="M5.8 8L7.3 9.5L10.3 6.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+      <span class="person-name">보호자 1</span>
+      <span class="call-link call-p1">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z"/></svg>
+        연락하기
+      </span>
+    </a>
+
+    <!-- 보호자 2 -->
+    <a href="#" data-i="1" class="person-card card-p2">
+      <div class="avatar-box">
+        <div class="avatar-ring" style="background:#dff3ed;">
+          <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
+            <path d="M14 47C14 39.5 19.5 35.5 26 35.5C32.5 35.5 38 39.5 38 47" fill="#52B79C"/>
+            <circle cx="26" cy="25" r="8.5" fill="#FCD6B8"/>
+            <path d="M17.5 23C17.5 17 21 13 26 13C31 13 34.5 17 34.5 23C32.2 19.8 29 18.5 26 18.5C23 18.5 19.8 19.8 17.5 23Z" fill="#374151"/>
+            <circle cx="23.2" cy="25" r="1.2" fill="#1F2937"/>
+            <circle cx="28.8" cy="25" r="1.2" fill="#1F2937"/>
+            <path d="M24 28.8C25 29.8 27 29.8 28 28.8" stroke="#B45309" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="status-badge badge-p2">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+            <path d="M8 1.5L3 3.5V7.5C3 10.8 5.1 13.8 8 14.5C10.9 13.8 13 10.8 13 7.5V3.5L8 1.5Z" stroke="white" stroke-width="1.5"/>
+            <path d="M5.8 8L7.3 9.5L10.3 6.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+      <span class="person-name">보호자 2</span>
+      <span class="call-link call-p2">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z"/></svg>
+        연락하기
+      </span>
+    </a>
+
+    <!-- 복지사 -->
+    <a href="#" data-i="2" class="person-card card-p3" id="emgCard">
+      <div class="avatar-box">
+        <div class="avatar-ring" style="background:#eae6f7;">
+          <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
+            <path d="M14 36C14 27 19 20 26 20C33 20 38 27 38 36Z" fill="#DC2626"/>
+            <rect x="11" y="36" width="30" height="7" rx="3" fill="#4B4177"/>
+            <path d="M26 8V13M14 12L17.500 16M38 12L34.500 16M8 22L13 23.500M44 22L39 23.500" stroke="#EF4444" stroke-width="3" stroke-linecap="round"/>
+            <path d="M21 33C21 29.500 23 27 26 26" stroke="#FFFFFF" stroke-width="2.200" stroke-linecap="round" opacity="0.8"/>
+          </svg>
+        </div>
+        <div class="status-badge badge-p3">
+          <svg width="11" height="11" viewBox="0 0 16 16" fill="none">
+            <path d="M8 3V9" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="8" cy="12.500" r="1.200" fill="white"/>
+          </svg>
+        </div>
+      </div>
+      <span class="person-name">112·119</span>
+      <span class="call-link call-p3">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z"/></svg>
+        신고하기
+      </span>
+    </a>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  /* ===== 저장 설정 (문자 전용: 서버도, 가입도 필요 없어요) ===== */
+  var KEY = 'emergency-help-v2';
+  var cfg = { v: 4, phones: ['', ''], practice: false, sound: true, pin: '', name: '', voice: false, fall: false, lastTest: 0 };
+  try {
+    var o = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (o) {
+      cfg.phones = (o.phones || []).concat(['', '']).slice(0, 2);
+      cfg.sound = o.sound !== false;
+      cfg.pin = o.pin || '';
+      cfg.name = o.name || ''; cfg.voice = o.voice === true; cfg.fall = o.fall === true; cfg.lastTest = o.lastTest || 0;
+      cfg.practice = (o.v >= 3) ? o.practice === true : false;
+    }
+  } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) {} }
+  function $(s, r) { return (r || document).querySelector(s); }
+  function clean(p) { return String(p || '').replace(/[^0-9+]/g, ''); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var ROLES = ['보호자 1', '보호자 2'];
+  var hadHash = false;
+  var APP = !!(window.Android && window.Android.sms);
+
+  /* ===== 새로 추가되는 팝업용 스타일 (기존 디자인에는 손대지 않음) ===== */
+  var st = document.createElement('style');
+  st.textContent =
+    '.x-bg{position:fixed;inset:0;background:rgba(15,23,42,.5);display:flex;align-items:flex-end;justify-content:center;z-index:50}' +
+    '.x-sheet,.x-sheet *{user-select:text;-webkit-user-select:text}' +
+    '.x-sheet{width:100%;max-width:420px;background:#fff;border-radius:24px 24px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;color:#0f172a;font-family:inherit}' +
+    '.x-sheet h2{font-size:24px;font-weight:800;margin-bottom:6px;letter-spacing:-.5px}' +
+    '.x-sheet p{font-size:16px;color:#475569;margin-bottom:10px;line-height:1.5}' +
+    '.x-sheet label{display:block;font-size:16px;font-weight:700;margin:12px 0 6px}' +
+    '.x-sheet input[type=tel]{width:100%;font-size:22px;padding:12px 14px;border:2px solid #cbd5e1;border-radius:14px;font-family:inherit}' +
+    '.x-sheet .x-code{font-size:14px;white-space:pre-wrap;word-break:break-all;background:#f1f5f9;border-radius:12px;padding:10px 12px;color:#0f172a}' +
+    '.x-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;border-radius:16px;border:0;font-size:19px;font-weight:800;margin-top:10px;text-decoration:none;font-family:inherit;cursor:pointer}' +
+    '.x-red{background:#dc2626;color:#fff}.x-dark{background:#0f172a;color:#fff}.x-ghost{background:#f1f5f9;color:#0f172a}.x-green{background:#059669;color:#fff}' +
+    '.x-row{display:flex;gap:12px;align-items:center;margin-top:16px;font-size:18px;font-weight:700}' +
+    '.x-row input{width:28px;height:28px;flex:none}' +
+    '.x-big{text-align:center;padding-top:6px}' +
+    '.x-circle{width:96px;height:96px;border-radius:50%;margin:4px auto 14px;display:flex;align-items:center;justify-content:center}' +
+    '.x-prac{position:fixed;top:0;left:0;right:0;z-index:40;background:#fde68a;color:#78350f;font-size:13px;font-weight:800;text-align:center;padding:3px 0;display:none}' +
+    '.x-stat{position:fixed;top:0;left:0;right:0;z-index:39;background:#d1fae5;color:#065f46;font-size:12px;font-weight:800;text-align:center;padding:2px 0;display:none}' +
+    '.x-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:12px 18px;border-radius:14px;font-size:16px;font-weight:600;z-index:60;max-width:90%;text-align:center}';
+  document.head.appendChild(st);
+
+  var tt = null;
+  function toast(m) {
+    var t = $('.x-toast');
+    if (!t) { t = document.createElement('div'); t.className = 'x-toast'; document.body.appendChild(t); }
+    t.textContent = m; t.style.display = 'block';
+    clearTimeout(tt); tt = setTimeout(function () { t.style.display = 'none'; }, 3200);
+  }
+  function openSheet(html) {
+    closeSheet();
+    var bg = document.createElement('div');
+    bg.className = 'x-bg'; bg.id = 'xSheet';
+    bg.innerHTML = '<div class="x-sheet" role="dialog" aria-modal="true">' + html + '</div>';
+    bg.addEventListener('click', function (e) { if (e.target === bg) closeSheet(); });
+    document.body.appendChild(bg);
+    return bg;
+  }
+  function closeSheet() { var b = $('#xSheet'); if (b) b.parentNode.removeChild(b); }
+
+  /* ===== 연습 모드 표시 줄 ===== */
+  var pracBar = document.createElement('div');
+  pracBar.className = 'x-prac';
+  pracBar.textContent = '연습 모드예요 (진짜 문자가 안 가요)';
+  document.body.appendChild(pracBar);
+  var statBar = document.createElement('div');
+  statBar.className = 'x-stat';
+  document.body.appendChild(statBar);
+  function updateStat() {
+    var t = [];
+    if (APP && cfg.voice) t.push('음성 호출');
+    if (APP && cfg.fall) t.push('자동 감지');
+    statBar.textContent = t.join(' · ') + ' 켜짐';
+    statBar.style.display = t.length ? 'block' : 'none';
+    statBar.style.top = cfg.practice ? '20px' : '0';
+  }
+  function updatePrac() { pracBar.style.display = cfg.practice ? 'block' : 'none'; updateStat(); }
+  updatePrac();
+
+  /* ===== 소리 안내 ===== */
+  function speak(text) {
+    if (!cfg.sound) return;
+    try {
+      if (!window.speechSynthesis) return;
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ko-KR'; u.rate = 0.95;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
+  /* ===== 연락처 링크: 번호가 있으면 전화, 없으면 번호 입력 ===== */
+  var cards = document.querySelectorAll('.person-card');
+  function refreshLinks() {
+    for (var i = 0; i < 2; i++) {
+      var ph = clean(cfg.phones[i]);
+      cards[i].setAttribute('href', ph ? 'tel:' + ph : '#');
+    }
+  }
+  function numberSheet(i, why) {
+    var has = !!clean(cfg.phones[i]);
+    var b = openSheet(
+      '<h2>' + ROLES[i] + ' 전화번호</h2>' +
+      '<p>' + (why || '번호를 넣어 두면 누를 때 바로 전화가 걸리고, 도움 문자도 이 번호로 가요.') + (has || why ? '' : ' 번호는 나중에 카드를 길게 누르면 바꿀 수 있어요.') + '</p>' +
+      '<input type="tel" id="xNum" inputmode="tel" placeholder="010-0000-0000" value="' + esc(cfg.phones[i] || '') + '">' +
+      '<button class="x-btn x-dark" id="xSave">저장</button>' +
+      (has ? '<button class="x-btn x-ghost" id="xDel">번호 지우기</button>' : '') +
+      '<button class="x-btn x-ghost" id="xClose">닫기</button>');
+    $('#xClose', b).onclick = closeSheet;
+    $('#xSave', b).onclick = function () {
+      var v = $('#xNum', b).value.trim();
+      if (clean(v).replace(/\+/g, '').length < 3) { toast('전화번호를 다시 확인해요.'); return; }
+      cfg.phones[i] = v; save(); refreshLinks(); closeSheet(); toast(ROLES[i] + ' 번호를 저장했어요.');
+    };
+    if (has) $('#xDel', b).onclick = function () { cfg.phones[i] = ''; save(); refreshLinks(); closeSheet(); };
+  }
+  function emgSheet() {
+    var where = pos ? '<p>내 위치: ' + pos.lat.toFixed(5) + ', ' + pos.lng.toFixed(5) + ' (신고할 때 말해 줘요)</p>' : '';
+    var b = openSheet(
+      '<h2>긴급 신고</h2><p>누르면 바로 전화가 걸려요. 급할 때만 눌러요.</p>' + where +
+      '<a class="x-btn x-red" href="tel:112">112 경찰에 전화</a>' +
+      '<a class="x-btn x-red" href="tel:119">119 구급·소방에 전화</a>' +
+      '<button class="x-btn x-ghost" id="xClose">닫기</button>');
+    $('#xClose', b).onclick = closeSheet;
+  }
+  Array.prototype.forEach.call(cards, function (a, i) {
+    if (i === 2) { a.addEventListener('click', function (e) { e.preventDefault(); emgSheet(); }); return; }
+    var lp = null, fired = false;
+    a.setAttribute('data-i', i);
+    a.addEventListener('pointerdown', function () {
+      fired = false; clearTimeout(lp);
+      lp = setTimeout(function () { fired = true; numberSheet(i); }, 700);
+    });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { a.addEventListener(ev, function () { clearTimeout(lp); }); });
+    a.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    a.addEventListener('click', function (e) {
+      if (fired) { e.preventDefault(); fired = false; return; }
+      if (!clean(cfg.phones[i])) { e.preventDefault(); numberSheet(i); }
+    });
+  });
+  refreshLinks();
+
+  /* ===== GPS 현재 위치 + 위치 배지 상태 ===== */
+  var pos = null, watchId = null, locState = 'wait', lastFix = 0, watchStart = Date.now();
+  var pill = $('.location-pill');
+  var pillText = pill ? pill.querySelector('span') : null;
+  var pillPin = pill ? pill.querySelector('svg path') : null;
+  function setLoc(state) {
+    locState = state;
+    if (!pill) return;
+    if (state === 'on') {
+      pill.style.cssText = ''; pillText.textContent = '내 위치 켜짐'; pillPin.setAttribute('fill', '#22C55E');
+    } else if (state === 'off') {
+      pill.style.cssText = 'background-color:#fef2f2;border-color:#fecaca;color:#991b1b;box-shadow:0 2px 6px rgba(239,68,68,.12)';
+      pillText.textContent = '내 위치 꺼짐 · 눌러서 켜기'; pillPin.setAttribute('fill', '#EF4444');
+    } else {
+      pill.style.cssText = 'background-color:#f1f5f9;border-color:#cbd5e1;color:#475569;box-shadow:none';
+      pillText.textContent = '내 위치 확인 중…'; pillPin.setAttribute('fill', '#94a3b8');
+    }
+  }
+  function startWatch() {
+    if (APP) {
+      if (watchId === null) {
+        watchId = setInterval(function () {
+          var r = ''; try { r = window.Android.getLoc(); } catch (e) {}
+          if (r) {
+            var a = r.split(',');
+            pos = { lat: +a[0], lng: +a[1], acc: +a[2], t: +a[3] };
+            lastFix = pos.t;
+            if (Date.now() - pos.t < 180000) setLoc('on');
+          } else {
+            var ok = true; try { ok = window.Android.hasLoc(); } catch (e) {}
+            if (!ok) setLoc('off');
+          }
+        }, 2000);
+      }
+      watchStart = Date.now();
+      return;
+    }
+    if (!navigator.geolocation) { setLoc('off'); return; }
+    if (watchId !== null) { try { navigator.geolocation.clearWatch(watchId); } catch (e) {} }
+    watchStart = Date.now();
+    watchId = navigator.geolocation.watchPosition(function (p) {
+      pos = { lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy, t: Date.now() };
+      lastFix = Date.now(); setLoc('on');
+    }, function (err) {
+      if (err && err.code === 1) setLoc('off');
+    }, { enableHighAccuracy: true, maximumAge: 10000, timeout: 20000 });
+  }
+  setLoc('wait');
+  startWatch();
+  setInterval(function () {
+    if (locState === 'on' && Date.now() - lastFix > 180000) setLoc('off');
+    if (locState === 'wait' && Date.now() - watchStart > 20000) setLoc('off');
+  }, 5000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) startWatch(); });
+  try {
+    if (navigator.permissions && navigator.permissions.query) {
+      navigator.permissions.query({ name: 'geolocation' }).then(function (r) {
+        r.onchange = function () { if (r.state === 'granted') startWatch(); else if (r.state === 'denied') setLoc('off'); };
+      }).catch(function () {});
+    }
+  } catch (e) {}
+
+  /* ===== 문자 만들기 ===== */
+  function smsHref(msg) {
+    var nums = [];
+    for (var i = 0; i < 2; i++) { var ph = clean(cfg.phones[i]); if (ph) nums.push(ph); }
+    if (!nums.length) return '';
+    var sep = /iPhone|iPad|iPod/.test(navigator.userAgent) ? '&' : '?';
+    return 'sms:' + nums.join(',') + sep + 'body=' + encodeURIComponent(msg);
+  }
+  var VIEW = 'https://t87057-wq.github.io/emergency-help/v.html';
+  function viewLink(p) {
+    return VIEW + '?a=' + p.lat.toFixed(5) + '&o=' + p.lng.toFixed(5) + '&t=' + Math.round(p.t / 1000) + '&c=' + Math.round(p.acc || 0) + (cfg.name ? '&n=' + encodeURIComponent(cfg.name) : '');
+  }
+  function gmap(p) { return 'https://maps.google.com/?q=' + p.lat.toFixed(6) + ',' + p.lng.toFixed(6); }
+  function buildMsg(p, tag) {
+    var m = (tag || '') + '[긴급] ' + (cfg.name ? cfg.name + '님이 도움을 요청했어요.' : '도움이 필요해요.');
+    if (p) {
+      var age = Math.round((Date.now() - p.t) / 60000);
+      m += '\n위치 보기' + (age >= 2 ? ' (약 ' + age + '분 전 위치)' : '') + ':\n' + viewLink(p) + '\n' + gmap(p);
+    } else {
+      m += '\n위치를 못 찾았어요. 바로 전화해 주세요.';
+    }
+    return m + '\n확인했으면 이 문자에 \'확인\'이라고 답장해 주세요.';
+  }
+
+  /* ===== 설정 (위치 배지를 누르면 열려요, 비밀번호가 있으면 먼저 물어봐요) ===== */
+  function settingsGate() {
+    if (!cfg.pin) { settingsSheet(); return; }
+    var b = openSheet(
+      '<h2>비밀번호</h2><p>보호자 설정이에요. 보호자만 열 수 있어요.</p>' +
+      '<input type="tel" id="xPin" inputmode="numeric" maxlength="4" placeholder="4자리 숫자">' +
+      '<button class="x-btn x-dark" id="xPinOk">열기</button>' +
+      '<button class="x-btn x-ghost" id="xClose">닫기</button>');
+    $('#xClose', b).onclick = closeSheet;
+    $('#xPinOk', b).onclick = function () {
+      if ($('#xPin', b).value.trim() === cfg.pin) settingsSheet(); else toast('비밀번호가 달라요.');
+    };
+  }
+  function settingsSheet() {
+    var b = openSheet(
+      '<h2>보호자 설정</h2>' +
+      '<p>도움을 요청하면 아래 번호로 위치가 담긴 문자가 가요. 따로 가입할 것도, 서버도 없어요.</p>' +
+      '<label>보호자 1 전화번호</label><input type="tel" id="xp0" inputmode="tel" placeholder="010-0000-0000" value="' + esc(cfg.phones[0]) + '">' +
+      '<label>보호자 2 전화번호</label><input type="tel" id="xp1" inputmode="tel" placeholder="010-0000-0000" value="' + esc(cfg.phones[1]) + '">' +
+      '<label>내 이름 (보호자 문자에 나와요)</label><input type="text" id="xName" placeholder="예: 홍길동" maxlength="10" value="' + esc(cfg.name) + '" style="width:100%;font-size:20px;padding:12px 14px;border:2px solid #cbd5e1;border-radius:14px;font-family:inherit">' +
+      '<label class="x-row"><input type="checkbox" id="xPrac"' + (cfg.practice ? ' checked' : '') + '> 연습 모드 (문자를 안 보내요)</label>' +
+      '<label class="x-row"><input type="checkbox" id="xSound"' + (cfg.sound ? ' checked' : '') + '> 소리로 알려주기</label>' +
+      (APP ? '<label class="x-row"><input type="checkbox" id="xVoice"' + (cfg.voice ? ' checked' : '') + '> 음성 호출 (\'도와줘\'라고 말하면 5초 뒤 문자)</label>' +
+        '<label class="x-row"><input type="checkbox" id="xFall"' + (cfg.fall ? ' checked' : '') + '> 자동 감지 (넘어짐·강한 충격 후 가만히 있으면 15초 뒤 문자)</label>' +
+        '<p>두 기능은 앱이 켜져 있고 화면이 켜져 있을 때만 작동해요. 배터리를 더 써요.</p>' : '') +
+      '<label>설정 비밀번호 (4자리, 비우면 없음)</label><input type="tel" id="xPinSet" inputmode="numeric" maxlength="4" value="' + esc(cfg.pin) + '">' +
+      '<p>비밀번호를 잊으면 크롬 설정에서 이 사이트 데이터를 지워야 해요.</p>' +
+      '<button class="x-btn x-ghost" id="xCheck">점검하기</button>' +
+      '<button class="x-btn x-green" id="xTestSms">테스트 문자 보내보기</button>' +
+      '<button class="x-btn x-ghost" id="xInst">바탕화면에 바로가기 만들기</button>' +
+      '<button class="x-btn x-dark" id="xSaveAll">저장</button>' +
+      '<button class="x-btn x-ghost" id="xClose">닫기</button>');
+    function collect() {
+      for (var i = 0; i < 2; i++) cfg.phones[i] = $('#xp' + i, b).value.trim();
+      cfg.practice = $('#xPrac', b).checked;
+      cfg.name = $('#xName', b).value.trim();
+      if (APP) { cfg.voice = $('#xVoice', b).checked; cfg.fall = $('#xFall', b).checked; }
+      cfg.sound = $('#xSound', b).checked;
+      var pin = $('#xPinSet', b).value.replace(/[^0-9]/g, '');
+      cfg.pin = pin.length === 4 ? pin : '';
+      save(); refreshLinks(); updatePrac(); applyAuto();
+    }
+    $('#xClose', b).onclick = closeSheet;
+    $('#xSaveAll', b).onclick = function () { collect(); closeSheet(); toast('저장했어요.'); };
+    $('#xTestSms', b).onclick = function () { collect(); sendTest(); };
+    $('#xCheck', b).onclick = function () { collect(); checkSheet(); };
+    if (APP) { var xi = $('#xInst', b); xi.parentNode.removeChild(xi); } else $('#xInst', b).onclick = function () { installSheet(); };
+  }
+  function locHelpSheet() {
+    var b = openSheet(
+      '<h2>위치를 켜 주세요</h2>' +
+      (APP ? '<p>① 폰 위쪽을 쓸어 내려 <b>위치(GPS)</b>를 켜요.<br>② 허용 창이 뜨면 <b>허용</b>을 눌러요.<br>그래도 안 되면 폰 설정 → 앱 → 긴급 도움 앱 → 권한 → 위치 → 허용.</p>' : '<p>① 주소창 왼쪽 <b>자물쇠(또는 ⓘ)</b>를 눌러요.<br>② <b>권한</b> → <b>위치</b> → <b>허용</b>을 눌러요.<br>③ 앱을 다시 열어요.<br>폰 전체 위치(GPS)도 켜져 있어야 해요.</p>') +
+      '<button class="x-btn x-red" id="xRetry">다시 확인하기</button>' +
+      '<button class="x-btn x-ghost" id="xClose">닫기</button>');
+    $('#xClose', b).onclick = closeSheet;
+    $('#xRetry', b).onclick = function () { if (APP) { try { window.Android.askPerms(); } catch (e) {} } setLoc('wait'); startWatch(); closeSheet(); };
+  }
+  if (pill) {
+    var plp = null, plFired = false;
+    pill.setAttribute('role', 'button');
+    pill.addEventListener('pointerdown', function () { plFired = false; clearTimeout(plp); plp = setTimeout(function () { plFired = true; settingsGate(); }, 800); });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { pill.addEventListener(ev, function () { clearTimeout(plp); }); });
+    pill.addEventListener('click', function () {
+      if (plFired) { plFired = false; return; }
+      if (locState === 'off') { startWatch(); locHelpSheet(); return; }
+      startWatch(); settingsGate();
+    });
+  }
+
+
+  /* ===== 앱 전용: 버튼 3초 → 문자가 바로 나가요 (보내기 누를 필요 없음) ===== */
+  function nums() { var a = []; for (var i = 0; i < 2; i++) { var ph = clean(cfg.phones[i]); if (ph) a.push(ph); } return a; }
+  var smsTotal = 0, smsOk = 0, smsFail = 0, smsDone = true;
+  window.onSmsPart = function (ok) {
+    if (smsDone) return;
+    if (ok) smsOk++; else smsFail++;
+    if (smsOk + smsFail < smsTotal) return;
+    smsDone = true;
+    var t = $('#xSendTitle'), c = $('#xSendCircle'), d = $('#xSendDesc');
+    if (!t) return;
+    if (smsFail === 0) {
+      t.textContent = '보호자에게 문자를 보냈어요'; d.textContent = '조금만 기다려요. 급하면 아래 112 · 119를 눌러요.';
+      c.style.background = '#059669'; c.innerHTML = SVG_OKC; speak('보호자에게 문자를 보냈어요');
+    } else {
+      t.textContent = smsOk ? '일부만 보냈어요' : '문자를 못 보냈어요'; d.textContent = '바로 전화해요. 아래 버튼을 눌러요.';
+      c.style.background = '#b91c1c'; speak('문자를 못 보냈어요. 전화해요');
+    }
+  };
+  function autoSend(p, msg) {
+    var n = nums();
+    var cnt = -1;
+    try { cnt = window.Android.sms(n.join(','), msg); } catch (e) {}
+    if (cnt < 0) {
+      try { window.Android.askPerms(); } catch (e) {}
+      var b0 = openSheet('<h2>문자 허용이 필요해요</h2><p>허용 창이 뜨면 <b>허용</b>을 눌러요. 그다음 버튼을 다시 3초 눌러요.</p><div style="display:flex;gap:10px"><a class="x-btn x-red" href="tel:112">112 경찰</a><a class="x-btn x-red" href="tel:119">119 구급·소방</a></div><button class="x-btn x-dark" id="xClose">닫기</button>');
+      $('#xClose', b0).onclick = closeSheet; return;
+    }
+    smsTotal = cnt; smsOk = 0; smsFail = 0; smsDone = false;
+    startFollow();
+    var b = openSheet(
+      '<div class="x-big"><div class="x-circle" id="xSendCircle" style="background:#d97706">' + SVG_SMS + '</div>' +
+      '<h2 id="xSendTitle">문자를 보내는 중이에요…</h2>' +
+      '<p id="xSendDesc">잠깐만 기다려요.</p></div>' +
+      (p ? '<p>내 위치: ' + p.lat.toFixed(5) + ', ' + p.lng.toFixed(5) + '</p>' : '<p>위치를 못 찾았어요.</p>') +
+      '<p>2분마다 내 새 위치를 다시 보내요 (최대 10번).</p>' +
+      '<div style="display:flex;gap:10px"><a class="x-btn x-red" href="tel:112">112 경찰</a><a class="x-btn x-red" href="tel:119">119 구급·소방</a></div>' +
+      '<button class="x-btn x-green" id="xStopFollow">괜찮아요 · 위치 알림 끝내기</button>' +
+      '<button class="x-btn x-dark" id="xClose">닫기</button>');
+    $('#xClose', b).onclick = closeSheet;
+    $('#xStopFollow', b).onclick = function () { stopFollow(); closeSheet(); toast('위치 알림을 끝냈어요.'); };
+    speak('문자를 보내고 있어요');
+  }
+  function setupSheet() {
+    var b = openSheet(
+      '<h2>처음 한 번만 설정해요</h2>' +
+      '<p>도움을 요청하면 이 번호로 내 위치가 담긴 문자가 바로 가요. 보호자나 도와주는 분이 한 번만 넣어 주세요.</p>' +
+      '<label>내 이름 (보호자 문자에 나와요)</label><input type="text" id="xsn" placeholder="예: 홍길동" maxlength="10" value="' + esc(cfg.name) + '" style="width:100%;font-size:20px;padding:12px 14px;border:2px solid #cbd5e1;border-radius:14px;font-family:inherit">' +
+      '<label>보호자 1 전화번호</label><input type="tel" id="xs0" inputmode="tel" placeholder="010-0000-0000" value="' + esc(cfg.phones[0]) + '">' +
+      '<label>보호자 2 전화번호 (없으면 비워 둬요)</label><input type="tel" id="xs1" inputmode="tel" placeholder="010-0000-0000" value="' + esc(cfg.phones[1]) + '">' +
+      '<button class="x-btn x-dark" id="xsSave">저장</button>' +
+      '<button class="x-btn x-ghost" id="xClose">나중에</button>');
+    $('#xClose', b).onclick = closeSheet;
+    $('#xsSave', b).onclick = function () {
+      var a = $('#xs0', b).value.trim(), c = $('#xs1', b).value.trim();
+      if (clean(a).length < 8) { toast('보호자 1 번호를 확인해요.'); return; }
+      cfg.name = $('#xsn', b).value.trim(); cfg.phones = [a, c]; save(); refreshLinks(); closeSheet(); toast('저장했어요. 이제 버튼을 3초 누르면 문자가 가요.');
+      try { window.Android.askPerms(); } catch (e) {}
+    };
+  }
+  if (APP) setTimeout(function () { try { window.Android.askPerms(); } catch (e) {} if (!nums().length && !$('#xSheet')) setupSheet(); }, 700);
+
+  /* ===== 새 기능: 음성 호출 · 자동 감지 · 보호자 확인 · 위치 알림 · 점검 ===== */
+  function sameNum(a, b) { a = clean(a).replace(/\+/g, ''); b = clean(b).replace(/\+/g, ''); return a.length >= 8 && b.length >= 8 && a.slice(-8) === b.slice(-8); }
+  function applyAuto() {
+    updateStat();
+    if (!APP) return;
+    try {
+      if (cfg.voice) window.Android.startVoice(); else window.Android.stopVoice();
+      if (cfg.fall) window.Android.startFall(); else window.Android.stopFall();
+      window.Android.keepOn(!!(cfg.voice || cfg.fall));
+    } catch (e) {}
+  }
+  var cdTimer = null, cdActive = false, lastTrig = 0;
+  function triggerCountdown(sec, why) {
+    if (cdActive || Date.now() - lastTrig < 8000) return;
+    lastTrig = Date.now(); cdActive = true;
+    var left = sec;
+    var b = openSheet(
+      '<div class="x-big"><div class="x-circle" style="background:#d97706"><span id="xCd" style="color:#fff;font-size:48px;font-weight:800">' + left + '</span></div>' +
+      '<h2>' + (why === 'fall' ? '넘어졌나요?' : '도와달라고 했어요') + '</h2>' +
+      '<p>괜찮으면 아래 초록 버튼을 눌러요. 안 누르면 보호자에게 문자가 가요.</p></div>' +
+      '<button class="x-btn x-green" id="xCdNo">괜찮아요 (취소)</button>' +
+      '<button class="x-btn x-red" id="xCdGo">지금 바로 보내기</button>');
+    speak(why === 'fall' ? '괜찮으세요? 괜찮으면 초록 버튼을 누르세요' : '도와달라고 하셨어요. 괜찮으면 초록 버튼을 누르세요');
+    function fin() { clearInterval(cdTimer); cdActive = false; }
+    $('#xCdNo', b).onclick = function () { fin(); closeSheet(); };
+    $('#xCdGo', b).onclick = function () { fin(); closeSheet(); launchHelp(true); };
+    cdTimer = setInterval(function () {
+      left -= 1;
+      var e = $('#xCd'); if (e) e.textContent = left;
+      if (navigator.vibrate) navigator.vibrate(250);
+      if (left <= 0) { fin(); closeSheet(); launchHelp(true); }
+    }, 1000);
+  }
+  window.onVoice = function (t) {
+    if (!cfg.voice) return;
+    var s = String(t || '').replace(/\s/g, '');
+    if (/도와줘|도와주세요|도와줘요|살려|사람살려/.test(s)) triggerCountdown(5, 'voice');
+  };
+  window.onVoiceState = function (s) { if (s === 'unavailable') toast('이 폰은 음성 인식을 쓸 수 없어요.'); };
+  window.onFall = function () { if (cfg.fall) triggerCountdown(15, 'fall'); };
+  window.onGuardianReply = function (num, body) {
+    var ok = false;
+    for (var i = 0; i < 2; i++) if (sameNum(cfg.phones[i], num)) ok = true;
+    if (!ok) return;
+    var who = sameNum(cfg.phones[0], num) ? ROLES[0] : ROLES[1];
+    var t = $('#xSendTitle');
+    if (t) {
+      t.textContent = who + '이 확인했어요'; $('#xSendDesc').textContent = '답장: ' + body;
+      var c = $('#xSendCircle'); c.style.background = '#059669'; c.innerHTML = SVG_OKC;
+    } else {
+      var b = openSheet('<div class="x-big"><div class="x-circle" style="background:#059669">' + SVG_OKC + '</div><h2>' + who + '이 확인했어요</h2><p>답장: ' + esc(body) + '</p></div><button class="x-btn x-dark" id="xClose">닫기</button>');
+      $('#xClose', b).onclick = closeSheet;
+    }
+    if (navigator.vibrate) navigator.vibrate([200, 100, 200, 100, 200]);
+    speak(who + '이 확인했어요');
+  };
+  var followT = null, followN = 0;
+  function stopFollow() { clearInterval(followT); followT = null; }
+  function startFollow() {
+    stopFollow(); followN = 0;
+    followT = setInterval(function () {
+      followN += 1;
+      if (followN > 10) { stopFollow(); return; }
+      if (!pos || Date.now() - pos.t > 180000) return;
+      var m = '[위치 갱신] ' + (cfg.name ? cfg.name + '님 ' : '') + '현재 위치\n' + viewLink(pos) + '\n' + gmap(pos);
+      try { window.Android.sms(nums().join(','), m); } catch (e) {}
+    }, 120000);
+  }
+  function sendTest() {
+    var tm = '[테스트] 긴급 도움 앱 테스트 문자예요. 이 문자가 오면 연결된 거예요. \'확인\'이라고 답장해 보세요.';
+    if (!nums().length) { toast('먼저 보호자 번호를 넣어요.'); return; }
+    if (APP) {
+      var r = -1; try { r = window.Android.sms(nums().join(','), tm); } catch (e) {}
+      if (r < 0) { try { window.Android.askPerms(); } catch (e) {} toast('문자 허용이 필요해요.'); return; }
+      cfg.lastTest = Date.now(); save(); toast('테스트 문자를 보냈어요. 보호자가 \'확인\'이라고 답장하면 화면에 떠요.');
+      return;
+    }
+    cfg.lastTest = Date.now(); save();
+    location.href = smsHref(tm);
+  }
+  function checkSheet() {
+    var smsOk2 = true, hasN = nums().length > 0;
+    if (APP) { try { smsOk2 = window.Android.hasSms(); } catch (e) {} }
+    var ld = cfg.lastTest ? new Date(cfg.lastTest) : null;
+    function row(ok, text) { return '<p style="margin:8px 0;font-size:18px;font-weight:700;color:' + (ok ? '#065f46' : '#b91c1c') + '">' + (ok ? '✔ ' : '✖ ') + text + '</p>'; }
+    var b = openSheet(
+      '<h2>점검하기</h2>' +
+      row(hasN, hasN ? '보호자 번호 ' + nums().length + '명' : '보호자 번호가 없어요') +
+      (APP ? row(smsOk2, smsOk2 ? '문자 보내기 허용됨' : '문자 허용이 필요해요') : '') +
+      row(locState === 'on', locState === 'on' ? '내 위치 켜짐' : '내 위치가 꺼져 있어요') +
+      row(!!ld, ld ? '마지막 테스트: ' + (ld.getMonth() + 1) + '월 ' + ld.getDate() + '일' : '테스트 문자를 아직 안 보냈어요') +
+      '<p>한 달에 한 번 테스트 문자를 보내서, 보호자 폰에 잘 오는지 확인해요.</p>' +
+      '<button class="x-btn x-green" id="xChkSend">테스트 문자 보내기</button>' +
+      '<button class="x-btn x-ghost" id="xClose">닫기</button>');
+    $('#xClose', b).onclick = closeSheet;
+    $('#xChkSend', b).onclick = function () { sendTest(); };
+  }
+  setTimeout(function () {
+    applyAuto();
+    if (nums().length && !$('#xSheet') && (!cfg.lastTest || Date.now() - cfg.lastTest > 30 * 86400000)) toast('테스트 문자를 한 번 보내서 확인해 보세요. (위치 표시 → 점검하기)');
+  }, 2500);
+
+  /* ===== 도와줘요: 3초 꾹 누르고 손을 떼면 문자 앱이 열려요 ===== */
+  var SVG_SMS = '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.500 9.500h7M8.500 12.500h4"/></svg>';
+  var SVG_OKC = '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l5 5L19 7"/></svg>';
+  function resultSheet(p, msg, href) {
+    var b = openSheet(
+      '<div class="x-big"><div class="x-circle" style="background:#dc2626">' + SVG_SMS + '</div>' +
+      '<h2>문자 앱에서 \'보내기\'를 눌러요</h2>' +
+      '<p>문자가 열렸으면 오른쪽 아래 <b>보내기(화살표)</b>를 눌러요. 안 열렸으면 아래 버튼을 눌러요.</p></div>' +
+      '<a class="x-btn x-red" href="' + href + '">문자 보내기</a>' +
+      (p ? '<p style="margin-top:12px">내 위치: ' + p.lat.toFixed(5) + ', ' + p.lng.toFixed(5) + '</p>' : '<p style="margin-top:12px">위치를 못 찾았어요.</p>') +
+      '<div style="display:flex;gap:10px"><a class="x-btn x-red" href="tel:112">112 경찰</a><a class="x-btn x-red" href="tel:119">119 구급·소방</a></div>' +
+      '<button class="x-btn x-dark" id="xClose">닫기</button>');
+    $('#xClose', b).onclick = closeSheet;
+    speak('문자 앱에서 보내기를 눌러요');
+  }
+  function practiceSheet(msg) {
+    var b = openSheet(
+      '<div class="x-big"><div class="x-circle" style="background:#d97706">' + SVG_OKC + '</div>' +
+      '<h2>연습이에요</h2><p>문자는 보내지 않았어요. 진짜로 누르면 아래 내용이 보호자에게 가요.</p></div>' +
+      '<div class="x-code">' + esc(msg) + '</div>' +
+      '<button class="x-btn x-dark" id="xClose">확인</button>');
+    $('#xClose', b).onclick = closeSheet;
+    speak('연습이에요. 문자는 보내지 않았어요');
+  }
+  /* direct=true: 손을 뗀 바로 그 순간 (폰이 문자 앱 열기를 허용하는 때) */
+  function launchHelp(direct) {
+    var p = pos;
+    if (cfg.practice) { practiceSheet(buildMsg(p, '[연습] ')); return; }
+    var msg = buildMsg(p);
+    var href = smsHref(msg);
+    if (!href) { if (APP) setupSheet(); else numberSheet(0, '도움 문자를 보낼 보호자 번호가 없어요. 먼저 번호를 넣어요.'); return; }
+    if (APP) { autoSend(p, msg); return; }
+    if (direct) { try { location.href = href; } catch (e) {} }
+    resultSheet(p, msg, href);
+  }
+
+  var sosBtn = document.getElementById('sosBtn');
+  var holdFeedback = document.getElementById('holdFeedback');
+  var ringOuter = document.getElementById('ringOuter');
+  var holdTimer = null, countInterval = null, holdDone = false;
+
+  function startHold(e) {
+    e.preventDefault();
+    if (holdDone) return;
+    sosBtn.classList.add('holding');
+    ringOuter.style.transform = 'scale(1.05)';
+    holdFeedback.classList.add('show');
+    speak('계속 누르세요');
+
+    var left = 3;
+    holdFeedback.textContent = left + '초 후 긴급 호출이 전송됩니다...';
+
+    countInterval = setInterval(function () {
+      left -= 1;
+      if (left > 0) holdFeedback.textContent = left + '초 후 긴급 호출이 전송됩니다...';
+    }, 1000);
+
+    holdTimer = setTimeout(function () {
+      clearInterval(countInterval);
+      holdDone = true;
+      holdFeedback.textContent = '손을 떼면 문자가 열려요!';
+      if (navigator.vibrate) navigator.vibrate([300, 100, 300]);
+      if (APP) { endHold(true); return; }
+      speak('손을 떼세요');
+    }, 3000);
+  }
+
+  function endHold(direct) {
+    sosBtn.classList.remove('holding');
+    ringOuter.style.transform = 'scale(1)';
+    clearTimeout(holdTimer);
+    clearInterval(countInterval);
+    holdFeedback.classList.remove('show');
+    var done = holdDone;
+    holdDone = false;
+    if (done) launchHelp(direct);
+  }
+  function cancelHold() { endHold(true); }
+
+  sosBtn.addEventListener('mousedown', startHold);
+  sosBtn.addEventListener('touchstart', startHold, { passive: false });
+  sosBtn.addEventListener('mouseup', cancelHold);
+  sosBtn.addEventListener('mouseleave', cancelHold);
+  sosBtn.addEventListener('touchend', cancelHold);
+  sosBtn.addEventListener('touchcancel', function () { endHold(false); });
+  sosBtn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+  /* ===== 바탕화면 바로가기 만들기 ===== */
+  var deferred = null;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; });
+  window.addEventListener('appinstalled', function () {
+    deferred = null; closeSheet(); toast('바탕화면에 바로가기를 만들었어요.');
+    try { localStorage.setItem(KEY + '-inst', '1'); } catch (e) {}
+  });
+  function isStandalone() {
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  }
+  function installSheet() {
+    var ua = navigator.userAgent;
+    var ios = /iPhone|iPad|iPod/.test(ua);
+    var kakao = /KAKAOTALK/i.test(ua);
+    var inapp = /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\//i.test(ua);
+    var samsung = /SamsungBrowser/i.test(ua);
+    var help;
+    if (ios) {
+      help = '<p>① 화면 아래 가운데 <b>공유 버튼</b>(네모에 화살표)을 눌러요.<br>② <b>홈 화면에 추가</b>를 눌러요.<br>③ 오른쪽 위 <b>추가</b>를 눌러요.<br>(꼭 사파리에서 열어야 해요)</p>';
+    } else if (inapp) {
+      help = '<p>지금은 카카오톡 같은 앱 안에서 열려 있어서 바로가기를 만들 수 없어요. 아래 <b>크롬으로 열기</b>를 누른 뒤 다시 만들어요.</p>' +
+        '<a class="x-btn x-dark" href="' + (kakao ? 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href) : 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end') + '">크롬으로 열기</a>';
+    } else if (samsung) {
+      help = '<p>① 화면 아래 오른쪽 <b>메뉴(세 줄)</b>를 눌러요.<br>② <b>현재 페이지 추가</b>를 눌러요.<br>③ <b>홈 화면</b>을 눌러요.<br>④ <b>추가</b>를 눌러요.</p>';
+    } else {
+      help = '<p>① 오른쪽 위 <b>점 세 개(⋮)</b>를 눌러요.<br>② <b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 눌러요.<br>③ <b>추가</b>를 눌러요.</p>';
+    }
+    var b = openSheet(
+      '<h2>바탕화면에 바로가기 만들기</h2>' +
+      '<p>바탕화면에 앱 아이콘이 생겨요. 급할 때 아이콘만 누르면 바로 열려요.</p>' +
+      '<button class="x-btn x-red" id="xInstGo">바로가기 만들기</button>' +
+      '<div id="xInstHelp" style="display:' + (ios || inapp ? 'block' : 'none') + ';margin-top:12px">' + help + '</div>' +
+      '<button class="x-btn x-ghost" id="xLater">나중에</button>');
+    $('#xInstGo', b).onclick = function () {
+      if (deferred) {
+        var d = deferred; deferred = null;
+        d.prompt();
+        if (d.userChoice) d.userChoice.then(function (r) { if (r && r.outcome === 'accepted') closeSheet(); });
+      } else {
+        $('#xInstHelp', b).style.display = 'block';
+      }
+    };
+    $('#xLater', b).onclick = function () {
+      try { localStorage.setItem(KEY + '-later', String(Date.now())); } catch (e) {}
+      closeSheet();
+    };
+  }
+  (function () {
+    var skip = false;
+    try {
+      var later = parseInt(localStorage.getItem(KEY + '-later') || '0', 10);
+      if (localStorage.getItem(KEY + '-inst') === '1' || (later && Date.now() - later < 3 * 86400000)) skip = true;
+    } catch (e) {}
+    if (!skip && !isStandalone() && !APP) setTimeout(function () { if (!$('#xSheet')) installSheet(); }, 1200);
+    if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) navigator.serviceWorker.register('sw.js').catch(function () {});
+  })();
+})();
+</script>
+
+</body>
+</html>

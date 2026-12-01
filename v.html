@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>긴급 도움 요청 위치</title>
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Pretendard',-apple-system,'Noto Sans KR',sans-serif;background:#fef2f2;color:#0f172a;max-width:480px;margin:0 auto;padding:18px 16px 40px}
+.top{background:#dc2626;color:#fff;border-radius:20px;padding:18px 18px 16px;box-shadow:0 8px 20px rgba(220,38,38,.3)}
+.top small{font-size:14px;font-weight:700;opacity:.9}
+.top h1{font-size:26px;font-weight:800;letter-spacing:-.5px;margin-top:4px}
+.age{margin-top:8px;font-size:17px;font-weight:700}
+.warn{background:#fef3c7;color:#92400e;border-radius:14px;padding:12px 14px;font-weight:700;margin-top:12px;display:none}
+iframe{width:100%;height:300px;border:0;border-radius:18px;margin-top:14px;background:#e2e8f0}
+.btn{display:flex;align-items:center;justify-content:center;min-height:58px;border-radius:16px;font-size:19px;font-weight:800;margin-top:12px;text-decoration:none;color:#fff}
+.k{background:#facc15;color:#1f2937}.g{background:#1d4ed8}.r{background:#dc2626}.d{background:#0f172a}
+.row{display:flex;gap:10px}.row .btn{flex:1}
+.tip{background:#fff;border-radius:16px;padding:14px;margin-top:16px;font-size:16px;line-height:1.55;color:#334155;border:1px solid #fecaca}
+.tip b{color:#b91c1c}
+.coord{margin-top:10px;font-size:14px;color:#64748b;text-align:center}
+</style>
+</head>
+<body>
+<div class="top"><small>긴급 도움 요청</small><h1 id="who">도움을 요청했어요</h1><div class="age" id="age"></div></div>
+<div class="warn" id="warn">위치를 받은 지 오래됐어요. 먼저 전화해 보세요.</div>
+<iframe id="map" title="위치 지도" loading="lazy"></iframe>
+<a class="btn k" id="kk" href="#">카카오맵으로 길찾기</a>
+<a class="btn g" id="gg" href="#">구글지도로 열기</a>
+<div class="row"><a class="btn r" href="tel:112">112 경찰</a><a class="btn r" href="tel:119">119 구급·소방</a></div>
+<div class="tip"><b>확인했으면</b> 받은 문자에 <b>'확인'</b>이라고 답장해 주세요. 요청한 사람 폰에 "보호자가 확인했어요"가 바로 떠서 안심해요.<br>위치가 바뀌면 같은 문자방으로 새 링크가 와요.</div>
+<div class="coord" id="coord"></div>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search);
+  var a=parseFloat(q.get('a')),o=parseFloat(q.get('o')),t=parseInt(q.get('t')||'0',10),c=parseInt(q.get('c')||'0',10),n=(q.get('n')||'').slice(0,10);
+  if(n) document.getElementById('who').textContent=n+'님이 도움을 요청했어요';
+  if(isNaN(a)||isNaN(o)){document.getElementById('age').textContent='위치 정보가 없어요. 바로 전화해 주세요.';document.getElementById('map').style.display='none';document.getElementById('kk').style.display='none';document.getElementById('gg').style.display='none';return;}
+  var m=t?Math.max(0,Math.round((Date.now()/1000-t)/60)):null;
+  if(m!==null){document.getElementById('age').textContent=(m<1?'방금 전':m+'분 전')+' 위치'+(c?' · 오차 약 '+c+'m':'');if(m>10)document.getElementById('warn').style.display='block';}
+  var d=0.004;
+  document.getElementById('map').src='https://www.openstreetmap.org/export/embed.html?bbox='+(o-d)+','+(a-d*0.75)+','+(o+d)+','+(a+d*0.75)+'&layer=mapnik&marker='+a+','+o;
+  document.getElementById('kk').href='https://map.kakao.com/link/to/'+encodeURIComponent('도움요청 위치')+','+a+','+o;
+  document.getElementById('gg').href='https://maps.google.com/?q='+a+','+o;
+  document.getElementById('coord').textContent=a.toFixed(5)+', '+o.toFixed(5);
+})();
+</script>
+</body>
+</html>
