@@ -429,32 +429,27 @@
     </a>
 
     <!-- 복지사 -->
-    <a href="#" data-i="2" class="person-card card-p3">
+    <a href="#" data-i="2" class="person-card card-p3" id="emgCard">
       <div class="avatar-box">
         <div class="avatar-ring" style="background:#eae6f7;">
           <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
-            <path d="M14 25C14 16 19 11 26 11C33 11 38 16 38 25V37H14V25Z" fill="#4B4177"/>
-            <path d="M14 47C14 39.5 19.5 35.5 26 35.5C32.5 35.5 38 39.5 38 47" fill="#FFFFFF"/>
-            <path d="M21.5 35.5L26 42L30.5 35.5" stroke="#7E6CC9" stroke-width="2" stroke-linejoin="round"/>
-            <circle cx="26" cy="25" r="8.5" fill="#FCD6B8"/>
-            <path d="M17.5 23C20.5 19.5 23.5 17.8 26 16C28.5 17.8 31.5 19.5 34.5 23" stroke="#4B4177" stroke-width="3.2" stroke-linecap="round"/>
-            <circle cx="23.2" cy="25" r="1.2" fill="#2E264D"/>
-            <circle cx="28.8" cy="25" r="1.2" fill="#2E264D"/>
-            <path d="M24 28.8C25 29.8 27 29.8 28 28.8" stroke="#B45309" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M14 36C14 27 19 20 26 20C33 20 38 27 38 36Z" fill="#DC2626"/>
+            <rect x="11" y="36" width="30" height="7" rx="3" fill="#4B4177"/>
+            <path d="M26 8V13M14 12L17.500 16M38 12L34.500 16M8 22L13 23.500M44 22L39 23.500" stroke="#EF4444" stroke-width="3" stroke-linecap="round"/>
+            <path d="M21 33C21 29.500 23 27 26 26" stroke="#FFFFFF" stroke-width="2.200" stroke-linecap="round" opacity="0.8"/>
           </svg>
         </div>
         <div class="status-badge badge-p3">
           <svg width="11" height="11" viewBox="0 0 16 16" fill="none">
-            <rect x="3" y="3" width="10" height="11" rx="1.5" stroke="white" stroke-width="1.5"/>
-            <path d="M6 2H10V4H6V2Z" fill="white"/>
-            <path d="M6 7.5H10M6 10.5H8.5" stroke="white" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M8 3V9" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="8" cy="12.500" r="1.200" fill="white"/>
           </svg>
         </div>
       </div>
-      <span class="person-name">복지사</span>
+      <span class="person-name">112·119</span>
       <span class="call-link call-p3">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z"/></svg>
-        연락하기
+        신고하기
       </span>
     </a>
   </div>
@@ -484,7 +479,7 @@
     for (i = 0; i < 16; i++) s += ('0' + a[i].toString(16)).slice(-2);
     return s;
   }
-  var ROLES = ['보호자 1', '보호자 2', '복지사'];
+  var ROLES = ['보호자 1', '보호자 2'];
 
   /* ===== 새로 추가되는 팝업용 스타일 (기존 디자인에는 손대지 않음) ===== */
   var st = document.createElement('style');
@@ -525,7 +520,7 @@
   /* ===== 연락처 링크: 번호가 있으면 전화, 없으면 번호 입력 ===== */
   var cards = document.querySelectorAll('.person-card');
   function refreshLinks() {
-    for (var i = 0; i < cards.length; i++) {
+    for (var i = 0; i < 2; i++) {
       var ph = clean(cfg.phones[i]);
       cards[i].setAttribute('href', ph ? 'tel:' + ph : '#');
     }
@@ -547,7 +542,17 @@
     };
     if (has) $('#xDel', b).onclick = function () { cfg.phones[i] = ''; save(); refreshLinks(); closeSheet(); };
   }
+  function emgSheet() {
+    var where = pos ? '<p>내 위치: ' + pos.lat.toFixed(5) + ', ' + pos.lng.toFixed(5) + ' (신고할 때 말해 줘요)</p>' : '';
+    var b = openSheet(
+      '<h2>긴급 신고</h2><p>누르면 바로 전화가 걸려요. 급할 때만 눌러요.</p>' + where +
+      '<a class="x-btn x-red" href="tel:112">112 경찰에 전화</a>' +
+      '<a class="x-btn x-red" href="tel:119">119 구급·소방에 전화</a>' +
+      '<button class="x-btn x-ghost" id="xClose">닫기</button>');
+    $('#xClose', b).onclick = closeSheet;
+  }
   Array.prototype.forEach.call(cards, function (a, i) {
+    if (i === 2) { a.addEventListener('click', function (e) { e.preventDefault(); emgSheet(); }); return; }
     var lp = null, fired = false;
     a.setAttribute('data-i', i);
     a.addEventListener('pointerdown', function () {
@@ -603,7 +608,6 @@
       '<h2>보호자 설정</h2>' +
       '<label>보호자 1 전화번호</label><input type="tel" id="xp0" inputmode="tel" placeholder="010-0000-0000" value="' + esc(cfg.phones[0]) + '">' +
       '<label>보호자 2 전화번호</label><input type="tel" id="xp1" inputmode="tel" placeholder="010-0000-0000" value="' + esc(cfg.phones[1]) + '">' +
-      '<label>복지사 전화번호</label><input type="tel" id="xp2" inputmode="tel" placeholder="010-0000-0000" value="' + esc(cfg.phones[2]) + '">' +
       '<label class="x-row"><input type="checkbox" id="xPrac"' + (cfg.practice ? ' checked' : '') + '> 연습 모드 (112 버튼이 안 나와요)</label>' +
       '<label>보호자 알림 주소</label>' +
       '<p>보호자 폰에서 이 주소를 열거나 ntfy 앱에 넣으면, 도움 요청이 올 때 위치와 함께 알림이 가요. 이 주소는 비밀이니 보호자에게만 알려요.</p>' +
@@ -614,7 +618,7 @@
       '<button class="x-btn x-dark" id="xSaveAll">저장</button>' +
       '<button class="x-btn x-ghost" id="xClose">닫기</button>');
     function collect() {
-      for (var i = 0; i < 3; i++) cfg.phones[i] = $('#xp' + i, b).value.trim();
+      for (var i = 0; i < 2; i++) cfg.phones[i] = $('#xp' + i, b).value.trim();
       cfg.practice = $('#xPrac', b).checked; save(); refreshLinks();
     }
     $('#xClose', b).onclick = closeSheet;
@@ -647,7 +651,7 @@
 
   function smsHref(msg) {
     var nums = [];
-    for (var i = 0; i < 3; i++) { var ph = clean(cfg.phones[i]); if (ph) nums.push(ph); }
+    for (var i = 0; i < 2; i++) { var ph = clean(cfg.phones[i]); if (ph) nums.push(ph); }
     if (!nums.length) return '';
     var sep = /iPhone|iPad|iPod/.test(navigator.userAgent) ? '&' : '?';
     return 'sms:' + nums.join(',') + sep + 'body=' + encodeURIComponent(msg);
