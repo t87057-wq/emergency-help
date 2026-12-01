@@ -1,0 +1,32 @@
+{
+ "name": "긴급 도움 앱",
+ "short_name": "긴급 도움",
+ "description": "꾹 눌러서 도움을 부르는 긴급 도움 앱",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#f7f9fb",
+ "theme_color": "#dc2626",
+ "lang": "ko",
+ "icons": [
+  {
+   "src": "icon.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
