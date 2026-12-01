@@ -468,26 +468,54 @@
   'use strict';
   /* ===== 저장 설정 ===== */
   var KEY = 'emergency-help-v2';
-  var cfg = { phones: ['', '', ''], topic: '', practice: true };
+  var cfg = { v: 3, phones: ['', ''], topic: '', key: '', practice: false, sound: true, pin: '' };
   try {
     var o = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (o) {
-      cfg.phones = (o.phones || []).concat(['', '', '']).slice(0, 3);
+      cfg.phones = (o.phones || []).concat(['', '']).slice(0, 2);
       cfg.topic = o.topic || '';
-      cfg.practice = o.practice !== false;
+      cfg.key = o.key || '';
+      cfg.sound = o.sound !== false;
+      cfg.pin = o.pin || '';
+      cfg.practice = (o.v >= 3) ? o.practice === true : false;
     }
   } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) {} }
   function $(s, r) { return (r || document).querySelector(s); }
   function clean(p) { return String(p || '').replace(/[^0-9+]/g, ''); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function newTopic() {
-    var a = new Uint8Array(16), s = 'sos-', i;
-    try { crypto.getRandomValues(a); } catch (e) { for (i = 0; i < 16; i++) a[i] = Math.floor(Math.random() * 256); }
-    for (i = 0; i < 16; i++) s += ('0' + a[i].toString(16)).slice(-2);
-    return s;
+  function rnd(n) { var a = new Uint8Array(n), i; try { crypto.getRandomValues(a); } catch (e) { for (i = 0; i < n; i++) a[i] = Math.floor(Math.random() * 256); } return a; }
+  function hex(a) { var s = '', i; for (i = 0; i < a.length; i++) s += ('0' + a[i].toString(16)).slice(-2); return s; }
+  function newTopic() { return 'sos-' + hex(rnd(16)); }
+  function ensureKeys() {
+    if (!cfg.topic) cfg.topic = newTopic();
+    if (!cfg.key) cfg.key = hex(rnd(32));
+    save();
   }
+  function baseUrl() { return location.href.replace(/[#?].*$/, ''); }
   var ROLES = ['보호자 1', '보호자 2'];
+
+  /* ===== 위치 암호화 (알림 서버가 위치를 읽지 못하게) ===== */
+  function hex2buf(h) { var a = new Uint8Array(h.length / 2), i; for (i = 0; i < a.length; i++) a[i] = parseInt(h.substr(i * 2, 2), 16); return a; }
+  function b64u(a) { var s = '', i; for (i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function unb64u(t) { t = t.replace(/-/g, '+').replace(/_/g, '/'); while (t.length % 4) t += '='; var b = atob(t), a = new Uint8Array(b.length), i; for (i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+  function encInfo(obj, keyHex) {
+    if (!(window.crypto && crypto.subtle)) return Promise.resolve(null);
+    return crypto.subtle.importKey('raw', hex2buf(keyHex), 'AES-GCM', false, ['encrypt']).then(function (k) {
+      var iv = rnd(12);
+      return crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, k, new TextEncoder().encode(JSON.stringify(obj))).then(function (ct) {
+        var out = new Uint8Array(12 + ct.byteLength); out.set(iv); out.set(new Uint8Array(ct), 12); return b64u(out);
+      });
+    }).catch(function () { return null; });
+  }
+  function decInfo(text, keyHex) {
+    if (!(window.crypto && crypto.subtle)) return Promise.reject(new Error('nocrypto'));
+    var a = unb64u(text);
+    return crypto.subtle.importKey('raw', hex2buf(keyHex), 'AES-GCM', false, ['decrypt']).then(function (k) {
+      return crypto.subtle.decrypt({ name: 'AES-GCM', iv: a.slice(0, 12) }, k, a.slice(12));
+    }).then(function (pt) { return JSON.parse(new TextDecoder().decode(pt)); });
+  }
+  function guardianData() { try { return JSON.parse(localStorage.getItem(KEY + '-g') || 'null'); } catch (e) { return null; } }
 
   /* ===== 새로 추가되는 팝업용 스타일 (기존 디자인에는 손대지 않음) ===== */
   var st = document.createElement('style');
@@ -499,11 +527,15 @@
     '.x-sheet p{font-size:16px;color:#475569;margin-bottom:10px;line-height:1.5}' +
     '.x-sheet label{display:block;font-size:16px;font-weight:700;margin:12px 0 6px}' +
     '.x-sheet input[type=tel]{width:100%;font-size:22px;padding:12px 14px;border:2px solid #cbd5e1;border-radius:14px;font-family:inherit}' +
-    '.x-sheet .x-code{font-size:14px;word-break:break-all;background:#f1f5f9;border-radius:12px;padding:10px 12px;color:#0f172a}' +
+    '.x-sheet .x-code{font-size:13px;word-break:break-all;background:#f1f5f9;border-radius:12px;padding:10px 12px;color:#0f172a}' +
     '.x-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;border-radius:16px;border:0;font-size:19px;font-weight:800;margin-top:10px;text-decoration:none;font-family:inherit;cursor:pointer}' +
     '.x-red{background:#dc2626;color:#fff}.x-dark{background:#0f172a;color:#fff}.x-ghost{background:#f1f5f9;color:#0f172a}.x-green{background:#059669;color:#fff}' +
     '.x-row{display:flex;gap:12px;align-items:center;margin-top:16px;font-size:18px;font-weight:700}' +
-    '.x-row input{width:28px;height:28px}' +
+    '.x-row input{width:28px;height:28px;flex:none}' +
+    '.x-big{text-align:center;padding-top:6px}' +
+    '.x-circle{width:96px;height:96px;border-radius:50%;margin:4px auto 14px;display:flex;align-items:center;justify-content:center}' +
+    '.x-prac{position:fixed;top:0;left:0;right:0;z-index:40;background:#fde68a;color:#78350f;font-size:13px;font-weight:800;text-align:center;padding:3px 0;display:none}' +
+    '.x-item{border:1.5px solid #e2e8f0;border-radius:14px;padding:10px 12px;margin-top:8px;font-size:15px}' +
     '.x-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:12px 18px;border-radius:14px;font-size:16px;font-weight:600;z-index:60;max-width:90%;text-align:center}';
   document.head.appendChild(st);
 
@@ -524,6 +556,26 @@
     return bg;
   }
   function closeSheet() { var b = $('#xSheet'); if (b) b.parentNode.removeChild(b); }
+
+  /* ===== 연습 모드 표시 줄 ===== */
+  var pracBar = document.createElement('div');
+  pracBar.className = 'x-prac';
+  pracBar.textContent = '연습 모드예요 (진짜 신고가 아니에요)';
+  document.body.appendChild(pracBar);
+  function updatePrac() { pracBar.style.display = cfg.practice ? 'block' : 'none'; }
+  updatePrac();
+
+  /* ===== 소리 안내 ===== */
+  function speak(text) {
+    if (!cfg.sound) return;
+    try {
+      if (!window.speechSynthesis) return;
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ko-KR'; u.rate = 0.95;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
 
   /* ===== 연락처 링크: 번호가 있으면 전화, 없으면 번호 입력 ===== */
   var cards = document.querySelectorAll('.person-card');
@@ -576,14 +628,34 @@
   });
   refreshLinks();
 
-  /* ===== GPS 현재 위치 ===== */
-  var pos = null, watchId = null;
+  /* ===== GPS 현재 위치 + 위치 배지 상태 ===== */
+  var pos = null, watchId = null, locState = 'wait', lastFix = 0, watchStart = Date.now();
+  var pill = $('.location-pill');
+  var pillText = pill ? pill.querySelector('span') : null;
+  var pillPin = pill ? pill.querySelector('svg path') : null;
+  function setLoc(state) {
+    locState = state;
+    if (!pill) return;
+    if (state === 'on') {
+      pill.style.cssText = ''; pillText.textContent = '내 위치 켜짐'; pillPin.setAttribute('fill', '#22C55E');
+    } else if (state === 'off') {
+      pill.style.cssText = 'background-color:#fef2f2;border-color:#fecaca;color:#991b1b;box-shadow:0 2px 6px rgba(239,68,68,.12)';
+      pillText.textContent = '내 위치 꺼짐 · 눌러서 켜기'; pillPin.setAttribute('fill', '#EF4444');
+    } else {
+      pill.style.cssText = 'background-color:#f1f5f9;border-color:#cbd5e1;color:#475569;box-shadow:none';
+      pillText.textContent = '내 위치 확인 중…'; pillPin.setAttribute('fill', '#94a3b8');
+    }
+  }
   function startWatch() {
-    if (!navigator.geolocation) { toast('이 폰에서는 위치를 쓸 수 없어요.'); return; }
+    if (!navigator.geolocation) { setLoc('off'); return; }
     if (watchId !== null) { try { navigator.geolocation.clearWatch(watchId); } catch (e) {} }
+    watchStart = Date.now();
     watchId = navigator.geolocation.watchPosition(function (p) {
       pos = { lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy, t: Date.now() };
-    }, function () { /* 권한 거절·실패: 보낼 때 다시 시도 */ }, { enableHighAccuracy: true, maximumAge: 10000, timeout: 20000 });
+      lastFix = Date.now(); setLoc('on');
+    }, function (err) {
+      if (err && err.code === 1) setLoc('off');
+    }, { enableHighAccuracy: true, maximumAge: 10000, timeout: 20000 });
   }
   function getPos() {
     return new Promise(function (resolve) {
@@ -591,11 +663,25 @@
       if (!navigator.geolocation) { resolve(pos); return; }
       navigator.geolocation.getCurrentPosition(function (p) {
         pos = { lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy, t: Date.now() };
+        lastFix = Date.now(); setLoc('on');
         resolve(pos);
       }, function () { resolve(pos); }, { enableHighAccuracy: true, maximumAge: 0, timeout: 8000 });
     });
   }
+  setLoc('wait');
   startWatch();
+  setInterval(function () {
+    if (locState === 'on' && Date.now() - lastFix > 180000) setLoc('off');
+    if (locState === 'wait' && Date.now() - watchStart > 20000) setLoc('off');
+  }, 5000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) startWatch(); });
+  try {
+    if (navigator.permissions && navigator.permissions.query) {
+      navigator.permissions.query({ name: 'geolocation' }).then(function (r) {
+        r.onchange = function () { if (r.state === 'granted') startWatch(); else if (r.state === 'denied') setLoc('off'); };
+      }).catch(function () {});
+    }
+  } catch (e) {}
 
   /* ===== 보호자 알림 (ntfy.sh, 무료) ===== */
   function push(title, message, priority, click) {
@@ -608,19 +694,34 @@
       .catch(function () { clearTimeout(timer); return false; });
   }
   function subUrl() { return 'https://ntfy.sh/' + cfg.topic; }
+  function guardianLink() { return baseUrl() + '#g=' + cfg.topic + '.' + cfg.key; }
 
-  /* ===== 설정 (위치 배지를 누르면 열려요) ===== */
+  /* ===== 설정 (위치 배지를 누르면 열려요, 비밀번호가 있으면 먼저 물어봐요) ===== */
+  function settingsGate() {
+    if (!cfg.pin) { settingsSheet(); return; }
+    var b = openSheet(
+      '<h2>비밀번호</h2><p>보호자 설정이에요. 보호자만 열 수 있어요.</p>' +
+      '<input type="tel" id="xPin" inputmode="numeric" maxlength="4" placeholder="4자리 숫자">' +
+      '<button class="x-btn x-dark" id="xPinOk">열기</button>' +
+      '<button class="x-btn x-ghost" id="xClose">닫기</button>');
+    $('#xClose', b).onclick = closeSheet;
+    $('#xPinOk', b).onclick = function () {
+      if ($('#xPin', b).value.trim() === cfg.pin) settingsSheet(); else toast('비밀번호가 달라요.');
+    };
+  }
   function settingsSheet() {
-    if (!cfg.topic) { cfg.topic = newTopic(); save(); }
+    ensureKeys();
     var b = openSheet(
       '<h2>보호자 설정</h2>' +
       '<label>보호자 1 전화번호</label><input type="tel" id="xp0" inputmode="tel" placeholder="010-0000-0000" value="' + esc(cfg.phones[0]) + '">' +
       '<label>보호자 2 전화번호</label><input type="tel" id="xp1" inputmode="tel" placeholder="010-0000-0000" value="' + esc(cfg.phones[1]) + '">' +
-      '<label class="x-row"><input type="checkbox" id="xPrac"' + (cfg.practice ? ' checked' : '') + '> 연습 모드 (112 버튼이 안 나와요)</label>' +
-      '<label>보호자 알림 주소</label>' +
-      '<p>보호자 폰에서 이 주소를 열거나 ntfy 앱에 넣으면, 도움 요청이 올 때 위치와 함께 알림이 가요. 이 주소는 비밀이니 보호자에게만 알려요.</p>' +
-      '<div class="x-code" id="xUrl">' + esc(subUrl()) + '</div>' +
-      '<button class="x-btn x-green" id="xShare">보호자에게 주소 보내기</button>' +
+      '<label class="x-row"><input type="checkbox" id="xPrac"' + (cfg.practice ? ' checked' : '') + '> 연습 모드 (연습으로 보내요)</label>' +
+      '<label class="x-row"><input type="checkbox" id="xSound"' + (cfg.sound ? ' checked' : '') + '> 소리로 알려주기</label>' +
+      '<label>설정 비밀번호 (4자리, 비우면 없음)</label><input type="tel" id="xPinSet" inputmode="numeric" maxlength="4" value="' + esc(cfg.pin) + '">' +
+      '<p>비밀번호를 잊으면 크롬 설정에서 이 사이트 데이터를 지워야 해요.</p>' +
+      '<label>보호자 폰 연결</label>' +
+      '<p>① 아래 버튼으로 보호자에게 링크를 보내요.<br>② 보호자가 폰에서 링크를 열면 알림 받는 방법이 나와요. 위치는 암호로 보호돼요.</p>' +
+      '<button class="x-btn x-green" id="xShare">보호자에게 설정 링크 보내기</button>' +
       '<button class="x-btn x-ghost" id="xTest">테스트 알림 보내기</button>' +
       '<button class="x-btn x-ghost" id="xNew">새 주소 만들기</button>' +
       '<button class="x-btn x-ghost" id="xInst">바탕화면에 바로가기 만들기</button>' +
@@ -628,37 +729,54 @@
       '<button class="x-btn x-ghost" id="xClose">닫기</button>');
     function collect() {
       for (var i = 0; i < 2; i++) cfg.phones[i] = $('#xp' + i, b).value.trim();
-      cfg.practice = $('#xPrac', b).checked; save(); refreshLinks();
+      cfg.practice = $('#xPrac', b).checked;
+      cfg.sound = $('#xSound', b).checked;
+      var pin = $('#xPinSet', b).value.replace(/[^0-9]/g, '');
+      cfg.pin = pin.length === 4 ? pin : '';
+      save(); refreshLinks(); updatePrac();
     }
     $('#xClose', b).onclick = closeSheet;
     $('#xSaveAll', b).onclick = function () { collect(); closeSheet(); toast('저장했어요.'); };
     $('#xShare', b).onclick = function () {
-      var u = subUrl(), t = '긴급 도움 알림을 받으려면 이 주소를 열어 주세요: ' + u;
-      if (navigator.share) { navigator.share({ title: '긴급 도움 알림 주소', text: t, url: u }).catch(function () {}); }
-      else if (navigator.clipboard) { navigator.clipboard.writeText(u).then(function () { toast('주소를 복사했어요.'); }, function () { toast('주소를 길게 눌러 복사해요.'); }); }
-      else toast('주소를 길게 눌러 복사해요.');
+      var u = guardianLink(), t = '긴급 도움 알림을 받으려면 이 링크를 폰에서 열어 주세요: ' + u;
+      if (navigator.share) { navigator.share({ title: '긴급 도움 알림 연결', text: t }).catch(function () {}); }
+      else if (navigator.clipboard) { navigator.clipboard.writeText(t).then(function () { toast('링크를 복사했어요. 보호자에게 붙여 보내요.'); }, function () { toast('복사가 안 돼요.'); }); }
+      else toast('복사가 안 돼요.');
     };
     $('#xTest', b).onclick = function () {
+      collect();
       toast('테스트 알림을 보내는 중…');
-      push('테스트 알림', '긴급 도움 앱 테스트예요. 이 알림이 보이면 연결된 거예요.', 3).then(function (ok) { toast(ok ? '보냈어요. 보호자 폰을 확인해요.' : '못 보냈어요. 인터넷을 확인해요.'); });
+      encInfo({ la: null, ln: null, ac: null, t: Date.now(), p: 1, test: 1 }, cfg.key).then(function (c) {
+        return push('테스트 알림', '긴급 도움 앱 테스트예요. 이 알림이 보이면 연결된 거예요.', 3, c ? baseUrl() + '#m=' + c : undefined);
+      }).then(function (ok) { toast(ok ? '보냈어요. 보호자 폰을 확인해요.' : '못 보냈어요. 인터넷을 확인해요.'); });
     };
     $('#xInst', b).onclick = function () { installSheet(); };
     $('#xNew', b).onclick = function () {
-      cfg.topic = newTopic(); save(); $('#xUrl', b).textContent = subUrl(); toast('새 주소를 만들었어요. 보호자에게 다시 알려요.');
+      cfg.topic = newTopic(); cfg.key = hex(rnd(32)); save(); toast('새 주소를 만들었어요. 보호자에게 링크를 다시 보내요.');
     };
   }
-  var badge = $('.location-pill');
-  if (badge) {
-    badge.setAttribute('role', 'button');
-    badge.addEventListener('click', function () { startWatch(); settingsSheet(); });
+  function locHelpSheet() {
+    var b = openSheet(
+      '<h2>위치를 켜 주세요</h2>' +
+      '<p>① 주소창 왼쪽 <b>자물쇠(또는 ⓘ)</b>를 눌러요.<br>② <b>권한</b> → <b>위치</b> → <b>허용</b>을 눌러요.<br>③ 앱을 다시 열어요.<br>폰 전체 위치(GPS)도 켜져 있어야 해요.</p>' +
+      '<button class="x-btn x-red" id="xRetry">다시 확인하기</button>' +
+      '<button class="x-btn x-ghost" id="xClose">닫기</button>');
+    $('#xClose', b).onclick = closeSheet;
+    $('#xRetry', b).onclick = function () { setLoc('wait'); startWatch(); closeSheet(); };
+  }
+  if (pill) {
+    var plp = null, plFired = false;
+    pill.setAttribute('role', 'button');
+    pill.addEventListener('pointerdown', function () { plFired = false; clearTimeout(plp); plp = setTimeout(function () { plFired = true; settingsGate(); }, 800); });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { pill.addEventListener(ev, function () { clearTimeout(plp); }); });
+    pill.addEventListener('click', function () {
+      if (plFired) { plFired = false; return; }
+      if (locState === 'off') { startWatch(); locHelpSheet(); return; }
+      startWatch(); settingsGate();
+    });
   }
 
-  /* ===== 도와줘요 버튼 (원래 시안의 꾹 누르기 동작 + 실제 전송) ===== */
-  var sosBtn = document.getElementById('sosBtn');
-  var holdFeedback = document.getElementById('holdFeedback');
-  var ringOuter = document.getElementById('ringOuter');
-  var holdTimer = null, countInterval = null, sending = false;
-
+  /* ===== 도와줘요 결과 화면 (간단하게) ===== */
   function smsHref(msg) {
     var nums = [];
     for (var i = 0; i < 2; i++) { var ph = clean(cfg.phones[i]); if (ph) nums.push(ph); }
@@ -666,36 +784,50 @@
     var sep = /iPhone|iPad|iPod/.test(navigator.userAgent) ? '&' : '?';
     return 'sms:' + nums.join(',') + sep + 'body=' + encodeURIComponent(msg);
   }
-
+  var SVG_OK = '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l5 5L19 7"/></svg>';
+  var SVG_NO = '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   function resultSheet(ok, p, msg) {
     var href = smsHref(msg);
-    var title = ok ? (cfg.practice ? '연습 알림을 보냈어요' : '도움 요청을 보냈어요') : '알림을 못 보냈어요';
-    var desc = ok ? '보호자 폰에 알림이 갔어요. 위치도 같이 보냈어요.' : '인터넷이 느려요. 아래 문자 버튼을 눌러요.';
-    if (!p) desc += ' 내 위치는 아직 못 찾았어요.';
-    openSheet(
-      '<h2>' + title + '</h2><p>' + desc + '</p>' +
-      (href ? '<a class="x-btn ' + (ok ? 'x-green' : 'x-red') + '" id="xSms" href="' + href + '">문자도 한 번에 보내기</a>' : '') +
-      (p ? '<p>내 위치: ' + p.lat.toFixed(5) + ', ' + p.lng.toFixed(5) + ' (신고할 때 말해 줘요)</p>' : '') +
+    var more =
+      (href ? '<a class="x-btn ' + (ok ? 'x-green' : 'x-red') + '" id="xSms" href="' + href + '">문자도 보내기</a>' : '') +
+      (p ? '<p style="margin-top:12px">내 위치: ' + p.lat.toFixed(5) + ', ' + p.lng.toFixed(5) + '</p>' : '') +
       (cfg.practice
-        ? '<p>연습 모드라서 112·119 버튼은 숨겨 두었어요. 설정에서 연습 모드를 끄면 나와요.</p>'
-        : '<div style="display:flex;gap:10px"><a class="x-btn x-red" href="tel:112">112 경찰</a><a class="x-btn x-red" href="tel:119">119 구급·소방</a></div>') +
-      '<button class="x-btn x-ghost" id="xClose">닫기</button>');
-    $('#xClose').onclick = closeSheet;
-    /* 알림이 실패했을 때는 문자 앱을 바로 열어 줘요 (폰이 허용하면) */
-    if (!ok && href) { try { $('#xSms').click(); } catch (e) {} }
+        ? '<p>연습 모드라서 112·119 버튼은 숨겨 두었어요.</p>'
+        : '<div style="display:flex;gap:10px"><a class="x-btn x-red" href="tel:112">112 경찰</a><a class="x-btn x-red" href="tel:119">119 구급·소방</a></div>');
+    var title = ok ? (cfg.practice ? '연습 알림을 보냈어요' : '보호자에게 알렸어요') : '알림이 안 갔어요';
+    var desc = ok ? '잠시 기다려요. 곧 연락이 올 거예요.' : '아래 버튼으로 문자나 전화를 해요.';
+    var b = openSheet(
+      '<div class="x-big"><div class="x-circle" style="background:' + (ok ? '#059669' : '#dc2626') + '">' + (ok ? SVG_OK : SVG_NO) + '</div>' +
+      '<h2>' + title + '</h2><p>' + desc + '</p></div>' +
+      '<div id="xMoreBox" style="display:' + (ok ? 'none' : 'block') + '">' + more + '</div>' +
+      (ok ? '<button class="x-btn x-ghost" id="xMore">문자·전화 더 보기</button>' : '') +
+      '<button class="x-btn x-dark" id="xClose">확인</button>');
+    $('#xClose', b).onclick = closeSheet;
+    if (ok) $('#xMore', b).onclick = function () { $('#xMoreBox', b).style.display = 'block'; this.style.display = 'none'; };
+    speak(ok ? (cfg.practice ? '연습 알림을 보냈어요' : '보호자에게 알렸어요') : '알림이 안 갔어요. 문자나 전화로 알려요');
+    if (!ok && href) { try { $('#xSms', b).click(); } catch (e) {} }
   }
+
+  /* ===== 도와줘요 버튼 (꾹 누르기 + 실제 전송) ===== */
+  var sosBtn = document.getElementById('sosBtn');
+  var holdFeedback = document.getElementById('holdFeedback');
+  var ringOuter = document.getElementById('ringOuter');
+  var holdTimer = null, countInterval = null, sending = false;
 
   function sendHelp() {
     if (sending) return;
     sending = true;
-    if (!cfg.topic) { cfg.topic = newTopic(); save(); }
+    ensureKeys();
     getPos().then(function (p) {
       var kakao = p ? 'https://map.kakao.com/link/map/' + encodeURIComponent('도움요청') + ',' + p.lat.toFixed(6) + ',' + p.lng.toFixed(6) : '';
       var gmap = p ? 'https://maps.google.com/?q=' + p.lat.toFixed(6) + ',' + p.lng.toFixed(6) : '';
       var msg = (cfg.practice ? '[연습] ' : '') + '긴급 도움 요청이에요.' +
         (p ? '\n현재 위치 (오차 약 ' + Math.round(p.acc || 0) + 'm)\n' + kakao + '\n' + gmap : '\n위치를 못 찾았어요. 바로 전화해 주세요.');
-      return push(cfg.practice ? '[연습] 긴급 도움 요청' : '긴급 도움 요청', msg, cfg.practice ? 3 : 5, p ? kakao : undefined)
-        .then(function (ok) { sending = false; resultSheet(ok, p, msg); });
+      var info = { la: p ? +p.lat.toFixed(6) : null, ln: p ? +p.lng.toFixed(6) : null, ac: p ? Math.round(p.acc || 0) : null, t: Date.now(), p: cfg.practice ? 1 : 0 };
+      return encInfo(info, cfg.key).then(function (c) {
+        var text = c ? '긴급 도움 요청이에요. 눌러서 위치를 확인해요.' : '긴급 도움 요청이에요. 위치는 문자로 확인해요.';
+        return push((cfg.practice ? '[연습] ' : '') + '긴급 도움 요청', text, cfg.practice ? 3 : 5, c ? baseUrl() + '#m=' + c : undefined);
+      }).then(function (ok) { sending = false; resultSheet(ok, p, msg); });
     }).catch(function () { sending = false; });
   }
 
@@ -703,15 +835,16 @@
     e.preventDefault();
     if (sending) return;
     sosBtn.classList.add('holding');
-    ringOuter.style.transform = 'scale(1.06)';
+    ringOuter.style.transform = 'scale(1.05)';
     holdFeedback.classList.add('show');
+    speak('계속 누르세요');
 
-    var seconds = 3;
-    holdFeedback.textContent = seconds + '초 후 긴급 호출이 전송됩니다...';
+    var left = 3;
+    holdFeedback.textContent = left + '초 후 긴급 호출이 전송됩니다...';
 
     countInterval = setInterval(function () {
-      seconds -= 1;
-      if (seconds > 0) holdFeedback.textContent = seconds + '초 후 긴급 호출이 전송됩니다...';
+      left -= 1;
+      if (left > 0) holdFeedback.textContent = left + '초 후 긴급 호출이 전송됩니다...';
     }, 1000);
 
     holdTimer = setTimeout(function () {
@@ -737,6 +870,78 @@
   sosBtn.addEventListener('touchend', cancelHold);
   sosBtn.addEventListener('touchcancel', cancelHold);
   sosBtn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+  /* ===== 보호자 폰: 설정 링크(#g=) 와 알림 링크(#m=) 처리 ===== */
+  function fmtTime(t) { try { return new Date(t).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; } }
+  function mapButtons(o) {
+    if (!o || o.la === null || o.la === undefined) return '<p>위치를 못 찾았어요. 바로 전화해요.</p>';
+    var k = 'https://map.kakao.com/link/map/' + encodeURIComponent('도움요청') + ',' + o.la + ',' + o.ln;
+    var g = 'https://maps.google.com/?q=' + o.la + ',' + o.ln;
+    return '<p>위치 (오차 약 ' + (o.ac || '?') + 'm): ' + o.la + ', ' + o.ln + '</p>' +
+      '<a class="x-btn x-green" href="' + k + '">카카오맵으로 보기</a><a class="x-btn x-ghost" href="' + g + '">구글지도로 보기</a>';
+  }
+  function alertSheet(o) {
+    var b = openSheet(
+      '<h2>' + (o.test ? '테스트 알림이에요' : (o.p ? '[연습] 도움 요청' : '긴급 도움 요청')) + '</h2>' +
+      '<p>' + fmtTime(o.t) + '</p>' + (o.test ? '<p>연결이 잘 됐어요.</p>' : mapButtons(o)) +
+      (o.test ? '' : '<div style="display:flex;gap:10px"><a class="x-btn x-red" href="tel:112">112</a><a class="x-btn x-red" href="tel:119">119</a></div>') +
+      '<button class="x-btn x-dark" id="xClose">닫기</button>');
+    $('#xClose', b).onclick = closeSheet;
+  }
+  function tryDecrypt(text) {
+    var keys = [], g = guardianData();
+    if (g && g.key) keys.push(g.key);
+    if (cfg.key) keys.push(cfg.key);
+    var chain = Promise.reject(new Error('nokey'));
+    keys.forEach(function (k) { chain = chain.catch(function () { return decInfo(text, k); }); });
+    return chain;
+  }
+  function guardianSheet(g) {
+    var b = openSheet(
+      '<h2>보호자 연결이 끝났어요</h2>' +
+      '<p>이제 알림을 받을 차례예요.<br>① 아래 <b>알림 받기</b>를 눌러요.<br>② 열린 화면에서 <b>구독</b>(Subscribe)을 눌러요.<br>③ 알림 허용을 눌러요.</p>' +
+      '<a class="x-btn x-green" href="https://ntfy.sh/' + esc(g.topic) + '">알림 받기</a>' +
+      '<button class="x-btn x-ghost" id="xRecent">최근 요청 보기</button>' +
+      '<div id="xRecentBox"></div>' +
+      '<button class="x-btn x-dark" id="xClose">닫기</button>');
+    $('#xClose', b).onclick = closeSheet;
+    $('#xRecent', b).onclick = function () {
+      var box = $('#xRecentBox', b); box.innerHTML = '<p>불러오는 중…</p>';
+      fetch('https://ntfy.sh/' + g.topic + '/json?poll=1&since=12h').then(function (r) { return r.text(); }).then(function (txt) {
+        var rows = txt.split('\n').filter(Boolean).map(function (l) { try { return JSON.parse(l); } catch (e) { return null; } }).filter(function (m) { return m && m.click && m.click.indexOf('#m=') > -1; }).slice(-5).reverse();
+        if (!rows.length) { box.innerHTML = '<p>최근 12시간 동안 요청이 없어요.</p>'; return; }
+        box.innerHTML = '';
+        rows.forEach(function (m) {
+          decInfo(m.click.split('#m=')[1], g.key).then(function (o) {
+            var d = document.createElement('div'); d.className = 'x-item';
+            d.innerHTML = '<b>' + (o.test ? '테스트' : (o.p ? '[연습]' : '긴급')) + '</b> ' + fmtTime(o.t) + (o.la !== null && o.la !== undefined ? '<br><a href="https://maps.google.com/?q=' + o.la + ',' + o.ln + '">지도 열기</a>' : '');
+            box.appendChild(d);
+          }).catch(function () {});
+        });
+      }).catch(function () { box.innerHTML = '<p>못 불러왔어요. 인터넷을 확인해요.</p>'; });
+    };
+  }
+  function clearHash() { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+  function handleHash() {
+    var h = location.hash || '';
+    if (h.indexOf('#g=') === 0) {
+      var m = h.slice(3).split('.');
+      if (m[0] && m[1] && /^[0-9a-f]{64}$/.test(m[1])) {
+        var g = { topic: m[0], key: m[1] };
+        try { localStorage.setItem(KEY + '-g', JSON.stringify(g)); } catch (e) {}
+        clearHash(); guardianSheet(g);
+      }
+    } else if (h.indexOf('#m=') === 0) {
+      var c = h.slice(3); clearHash();
+      tryDecrypt(c).then(alertSheet).catch(function () {
+        var b = openSheet('<h2>알림을 열 수 없어요</h2><p>먼저 보호자 설정 링크를 이 폰에서 열어야 위치를 볼 수 있어요.</p><button class="x-btn x-dark" id="xClose">닫기</button>');
+        $('#xClose', b).onclick = closeSheet;
+      });
+    }
+  }
+  window.addEventListener('hashchange', handleHash);
+  var hadHash = /^#(g|m)=/.test(location.hash || '');
+  handleHash();
 
   /* ===== 바탕화면 바로가기 만들기 ===== */
   var deferred = null;
@@ -791,7 +996,7 @@
       var later = parseInt(localStorage.getItem(KEY + '-later') || '0', 10);
       if (localStorage.getItem(KEY + '-inst') === '1' || (later && Date.now() - later < 3 * 86400000)) skip = true;
     } catch (e) {}
-    if (!skip && !isStandalone()) setTimeout(function () { if (!$('#xSheet')) installSheet(); }, 1200);
+    if (!skip && !isStandalone() && !hadHash) setTimeout(function () { if (!$('#xSheet')) installSheet(); }, 1200);
     if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) navigator.serviceWorker.register('sw.js').catch(function () {});
   })();
 })();
