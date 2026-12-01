@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>긴급 도움 앱 (장애인용)</title>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+    background-color: #eef1f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  .app-screen {
+    width: 100%;
+    max-width: 420px;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #f7f9fb 0%, #ffffff 42%, #f2f4f8 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px 18px 28px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    position: relative;
+  }
+
+  /* 1. 상단 위치 배지 */
+  .top-status {
+    display: flex;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  .location-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #eefbf3;
+    border: 1.5px solid #a6e3be;
+    color: #166534;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    box-shadow: 0 2px 6px rgba(22, 163, 74, 0.08);
+  }
+
+  /* 2. 상단 지도 카드 */
+  .map-box {
+    width: 100%;
+    height: 138px;
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    background-color: #e9edf2;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.07);
+    margin-bottom: 22px;
+  }
+
+  .map-box svg.map-bg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .pin-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -62%);
+    filter: drop-shadow(0 4px 6px rgba(220, 38, 38, 0.35));
+  }
+
+  /* 3. 메인 안내 문구 */
+  .title-group {
+    text-align: center;
+    margin-bottom: 14px;
+  }
+
+  .title-main {
+    font-size: 27px;
+    font-weight: 800;
+    color: #111827;
+    letter-spacing: -0.7px;
+    margin-bottom: 6px;
+  }
+
+  .title-sub {
+    font-size: 15.5px;
+    font-weight: 500;
+    color: #4b5563;
+    letter-spacing: -0.3px;
+  }
+
+  /* 4. 중앙 메탈릭 긴급 버튼 + 동심원 링 */
+  .sos-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 6px 0 18px;
+  }
+
+  .ring-outer {
+    width: 248px;
+    height: 248px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(220, 38, 38, 0.14);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+  }
+
+  .ring-inner {
+    width: 224px;
+    height: 224px;
+    border-radius: 50%;
+    border: 2px solid rgba(220, 38, 38, 0.26);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sos-metal-btn {
+    width: 198px;
+    height: 198px;
+    border-radius: 50%;
+    border: 3px solid #991b1b;
+    background:
+      radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.32) 0%, transparent 45%),
+      radial-gradient(circle at 75% 80%, rgba(255, 255, 255, 0.18) 0%, transparent 40%),
+      conic-gradient(
+        from 20deg,
+        #7f1d1d 0deg,
+        #dc2626 55deg,
+        #991b1b 110deg,
+        #ef4444 175deg,
+        #7f1d1d 235deg,
+        #dc2626 300deg,
+        #7f1d1d 360deg
+      );
+    box-shadow:
+      0 14px 26px rgba(153, 27, 27, 0.36),
+      0 0 0 4px #fca5a5,
+      inset 0 3px 6px rgba(255, 255, 255, 0.55),
+      inset 0 -6px 12px rgba(69, 10, 10, 0.7);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+
+  .sos-metal-btn::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.28);
+    pointer-events: none;
+  }
+
+  .sos-metal-btn:active,
+  .sos-metal-btn.holding {
+    transform: scale(0.95);
+    box-shadow:
+      0 6px 14px rgba(153, 27, 27, 0.42),
+      0 0 0 4px #f87171,
+      inset 0 5px 12px rgba(69, 10, 10, 0.8);
+  }
+
+  .sos-megaphone {
+    width: 54px;
+    height: 54px;
+    margin-bottom: 6px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+  }
+
+  .sos-text {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+  }
+
+  .hold-feedback {
+    height: 20px;
+    margin-top: 10px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #dc2626;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .hold-feedback.show {
+    opacity: 1;
+  }
+
+  /* 5. 하단 3열 보호자 / 복지사 카드 */
+  .contact-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .person-card {
+    border-radius: 16px;
+    padding: 13px 6px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    transition: transform 0.15s ease;
+    box-shadow: 0 5px 14px rgba(15, 23, 42, 0.08);
+  }
+
+  .person-card:active {
+    transform: scale(0.96);
+  }
+
+  .card-p1 {
+    background: linear-gradient(180deg, #df7b50 0%, #f6d5c3 46%, #fbf0ea 100%);
+    border: 1.5px solid #e8b49a;
+  }
+
+  .card-p2 {
+    background: linear-gradient(180deg, #2d9c81 0%, #c6ebe1 46%, #e7f6f2 100%);
+    border: 1.5px solid #96d4c4;
+  }
+
+  .card-p3 {
+    background: linear-gradient(180deg, #6153a3 0%, #d8d3ee 46%, #efedf8 100%);
+    border: 1.5px solid #b8afe0;
+  }
+
+  .avatar-box {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    margin-bottom: 9px;
+  }
+
+  .avatar-ring {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 2.5px solid rgba(255, 255, 255, 0.92);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .status-badge {
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+
+  .badge-p1 { background-color: #d97043; }
+  .badge-p2 { background-color: #258d74; }
+  .badge-p3 { background-color: #544696; }
+
+  .person-name {
+    font-size: 16.5px;
+    font-weight: 800;
+    color: #111827;
+    letter-spacing: -0.4px;
+    margin-bottom: 4px;
+  }
+
+  .call-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .call-p1 { color: #b5532a; }
+  .call-p2 { color: #1c735e; }
+  .call-p3 { color: #473b82; }
+</style>
+</head>
+<body>
+
+<div class="app-screen">
+  <div>
+    <!-- 상단 위치 켜짐 배지 -->
+    <div class="top-status">
+      <div class="location-pill">
+        <svg width="14" height="16" viewBox="0 0 14 16" fill="none">
+          <path d="M7 0C3.134 0 0 3.134 0 7C0 11.9 7 16 7 16C7 16 14 11.9 14 7C14 3.134 10.866 0 7 0ZM7 9.5C5.619 9.5 4.5 8.381 4.5 7C4.5 5.619 5.619 4.5 7 4.5C8.381 4.5 9.5 5.619 9.5 7C9.5 8.381 8.381 9.5 7 9.5Z" fill="#22C55E"/>
+        </svg>
+        <span>내 위치 켜짐</span>
+      </div>
+    </div>
+
+    <!-- 파스텔 지도 카드 -->
+    <div class="map-box">
+      <svg class="map-bg" viewBox="0 0 400 140" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="140" fill="#eef1f5"/>
+        <path d="M95,-10 C85,45 60,95 30,150" stroke="#bae6fd" stroke-width="14" fill="none"/>
+        <polygon points="10,12 75,10 60,55 8,48" fill="#d9ead3"/>
+        <polygon points="285,12 388,10 392,68 295,74" fill="#d9ead3"/>
+        <polygon points="145,88 235,84 242,135 135,135" fill="#fef3c7"/>
+        <polygon points="315,85 390,82 392,135 310,135" fill="#e0f2fe"/>
+        <path d="M-10,66 L410,60" stroke="#ffffff" stroke-width="10"/>
+        <path d="M135,-10 L110,150" stroke="#ffffff" stroke-width="9"/>
+        <path d="M268,-10 L292,150" stroke="#ffffff" stroke-width="11"/>
+        <path d="M-10,20 L410,118" stroke="#fde68a" stroke-width="5.5"/>
+        <path d="M195,-10 L225,150" stroke="#ffffff" stroke-width="6"/>
+      </svg>
+      <div class="pin-container">
+        <svg width="36" height="44" viewBox="0 0 36 44" fill="none">
+          <path d="M18 0C8.059 0 0 8.059 0 18C0 31.5 18 44 18 44C18 44 36 31.5 36 18C36 8.059 27.941 0 18 0Z" fill="#EF4444"/>
+          <circle cx="18" cy="17" r="6.5" fill="#FFFFFF"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- 안내 문구 -->
+    <div class="title-group">
+      <h1 class="title-main">꾹 눌러서 도움을 불러요</h1>
+      <p class="title-sub">누르고 기다려요. 손을 떼면 멈춰요.</p>
+    </div>
+
+    <!-- 중앙 긴급 버튼 -->
+    <div class="sos-wrapper">
+      <div class="ring-outer" id="ringOuter">
+        <div class="ring-inner">
+          <button type="button" class="sos-metal-btn" id="sosBtn" aria-label="도와줘요 긴급 버튼">
+            <svg class="sos-megaphone" viewBox="0 0 54 54" fill="none">
+              <path d="M35 13L19 20.5H11C9.89543 20.5 9 21.3954 9 22.5V31.5C9 32.6046 9.89543 33.5 11 33.5H14.5L17.5 42H22L19.5 33.5L35 41V13Z" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M44 18V29" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/>
+              <circle cx="44" cy="36" r="2.2" fill="#FFFFFF"/>
+            </svg>
+            <span class="sos-text">도와줘요</span>
+          </button>
+        </div>
+      </div>
+      <div class="hold-feedback" id="holdFeedback">3초 후 긴급 호출이 전송됩니다...</div>
+    </div>
+  </div>
+
+  <!-- 하단 보호자 1, 보호자 2, 복지사 카드 -->
+  <div class="contact-row">
+    <!-- 보호자 1 -->
+    <a href="#" data-i="0" class="person-card card-p1">
+      <div class="avatar-box">
+        <div class="avatar-ring" style="background:#fce9dc;">
+          <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
+            <path d="M13 26C13 16 18.5 10.5 26 10.5C33.5 10.5 39 16 39 26V38H13V26Z" fill="#7D543E"/>
+            <path d="M14 47C14 39.5 19.5 35.5 26 35.5C32.5 35.5 38 39.5 38 47" fill="#E69B74"/>
+            <circle cx="26" cy="25" r="8.5" fill="#FCD6B8"/>
+            <path d="M17.5 23C20.5 19.5 23.5 17.5 26 15.5C28.5 17.5 31.5 19.5 34.5 23" stroke="#7D543E" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="23.2" cy="25" r="1.2" fill="#3E271B"/>
+            <circle cx="28.8" cy="25" r="1.2" fill="#3E271B"/>
+            <path d="M24 28.8C25 29.8 27 29.8 28 28.8" stroke="#B45309" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="status-badge badge-p1">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+            <path d="M8 1.5L3 3.5V7.5C3 10.8 5.1 13.8 8 14.5C10.9 13.8 13 10.8 13 7.5V3.5L8 1.5Z" stroke="white" stroke-width="1.5"/>
+            <path d="M5.8 8L7.3 9.5L10.3 6.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+      <span class="person-name">보호자 1</span>
+      <span class="call-link call-p1">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z"/></svg>
+        연락하기
+      </span>
+    </a>
+
+    <!-- 보호자 2 -->
+    <a href="#" data-i="1" class="person-card card-p2">
+      <div class="avatar-box">
+        <div class="avatar-ring" style="background:#dff3ed;">
+          <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
+            <path d="M14 47C14 39.5 19.5 35.5 26 35.5C32.5 35.5 38 39.5 38 47" fill="#52B79C"/>
+            <circle cx="26" cy="25" r="8.5" fill="#FCD6B8"/>
+            <path d="M17.5 23C17.5 17 21 13 26 13C31 13 34.5 17 34.5 23C32.2 19.8 29 18.5 26 18.5C23 18.5 19.8 19.8 17.5 23Z" fill="#374151"/>
+            <circle cx="23.2" cy="25" r="1.2" fill="#1F2937"/>
+            <circle cx="28.8" cy="25" r="1.2" fill="#1F2937"/>
+            <path d="M24 28.8C25 29.8 27 29.8 28 28.8" stroke="#B45309" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="status-badge badge-p2">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+            <path d="M8 1.5L3 3.5V7.5C3 10.8 5.1 13.8 8 14.5C10.9 13.8 13 10.8 13 7.5V3.5L8 1.5Z" stroke="white" stroke-width="1.5"/>
+            <path d="M5.8 8L7.3 9.5L10.3 6.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+      <span class="person-name">보호자 2</span>
+      <span class="call-link call-p2">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z"/></svg>
+        연락하기
+      </span>
+    </a>
+
+    <!-- 복지사 -->
+    <a href="#" data-i="2" class="person-card card-p3">
+      <div class="avatar-box">
+        <div class="avatar-ring" style="background:#eae6f7;">
+          <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
+            <path d="M14 25C14 16 19 11 26 11C33 11 38 16 38 25V37H14V25Z" fill="#4B4177"/>
+            <path d="M14 47C14 39.5 19.5 35.5 26 35.5C32.5 35.5 38 39.5 38 47" fill="#FFFFFF"/>
+            <path d="M21.5 35.5L26 42L30.5 35.5" stroke="#7E6CC9" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="26" cy="25" r="8.5" fill="#FCD6B8"/>
+            <path d="M17.5 23C20.5 19.5 23.5 17.8 26 16C28.5 17.8 31.5 19.5 34.5 23" stroke="#4B4177" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="23.2" cy="25" r="1.2" fill="#2E264D"/>
+            <circle cx="28.8" cy="25" r="1.2" fill="#2E264D"/>
+            <path d="M24 28.8C25 29.8 27 29.8 28 28.8" stroke="#B45309" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="status-badge badge-p3">
+          <svg width="11" height="11" viewBox="0 0 16 16" fill="none">
+            <rect x="3" y="3" width="10" height="11" rx="1.5" stroke="white" stroke-width="1.5"/>
+            <path d="M6 2H10V4H6V2Z" fill="white"/>
+            <path d="M6 7.5H10M6 10.5H8.5" stroke="white" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+      <span class="person-name">복지사</span>
+      <span class="call-link call-p3">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z"/></svg>
+        연락하기
+      </span>
+    </a>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  /* ===== 저장 설정 ===== */
+  var KEY = 'emergency-help-v2';
+  var cfg = { phones: ['', '', ''], topic: '', practice: true };
+  try {
+    var o = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (o) {
+      cfg.phones = (o.phones || []).concat(['', '', '']).slice(0, 3);
+      cfg.topic = o.topic || '';
+      cfg.practice = o.practice !== false;
+    }
+  } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) {} }
+  function $(s, r) { return (r || document).querySelector(s); }
+  function clean(p) { return String(p || '').replace(/[^0-9+]/g, ''); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function newTopic() {
+    var a = new Uint8Array(16), s = 'sos-', i;
+    try { crypto.getRandomValues(a); } catch (e) { for (i = 0; i < 16; i++) a[i] = Math.floor(Math.random() * 256); }
+    for (i = 0; i < 16; i++) s += ('0' + a[i].toString(16)).slice(-2);
+    return s;
+  }
+  var ROLES = ['보호자 1', '보호자 2', '복지사'];
+
+  /* ===== 새로 추가되는 팝업용 스타일 (기존 디자인에는 손대지 않음) ===== */
+  var st = document.createElement('style');
+  st.textContent =
+    '.x-bg{position:fixed;inset:0;background:rgba(15,23,42,.5);display:flex;align-items:flex-end;justify-content:center;z-index:50}' +
+    '.x-sheet,.x-sheet *{user-select:text;-webkit-user-select:text}' +
+    '.x-sheet{width:100%;max-width:420px;background:#fff;border-radius:24px 24px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;color:#0f172a;font-family:inherit}' +
+    '.x-sheet h2{font-size:24px;font-weight:800;margin-bottom:6px;letter-spacing:-.5px}' +
+    '.x-sheet p{font-size:16px;color:#475569;margin-bottom:10px;line-height:1.5}' +
+    '.x-sheet label{display:block;font-size:16px;font-weight:700;margin:12px 0 6px}' +
+    '.x-sheet input[type=tel]{width:100%;font-size:22px;padding:12px 14px;border:2px solid #cbd5e1;border-radius:14px;font-family:inherit}' +
+    '.x-sheet .x-code{font-size:14px;word-break:break-all;background:#f1f5f9;border-radius:12px;padding:10px 12px;color:#0f172a}' +
+    '.x-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;border-radius:16px;border:0;font-size:19px;font-weight:800;margin-top:10px;text-decoration:none;font-family:inherit;cursor:pointer}' +
+    '.x-red{background:#dc2626;color:#fff}.x-dark{background:#0f172a;color:#fff}.x-ghost{background:#f1f5f9;color:#0f172a}.x-green{background:#059669;color:#fff}' +
+    '.x-row{display:flex;gap:12px;align-items:center;margin-top:16px;font-size:18px;font-weight:700}' +
+    '.x-row input{width:28px;height:28px}' +
+    '.x-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:12px 18px;border-radius:14px;font-size:16px;font-weight:600;z-index:60;max-width:90%;text-align:center}';
+  document.head.appendChild(st);
+
+  var tt = null;
+  function toast(m) {
+    var t = $('.x-toast');
+    if (!t) { t = document.createElement('div'); t.className = 'x-toast'; document.body.appendChild(t); }
+    t.textContent = m; t.style.display = 'block';
+    clearTimeout(tt); tt = setTimeout(function () { t.style.display = 'none'; }, 3200);
+  }
+  function openSheet(html) {
+    closeSheet();
+    var bg = document.createElement('div');
+    bg.className = 'x-bg'; bg.id = 'xSheet';
+    bg.innerHTML = '<div class="x-sheet" role="dialog" aria-modal="true">' + html + '</div>';
+    bg.addEventListener('click', function (e) { if (e.target === bg) closeSheet(); });
+    document.body.appendChild(bg);
+    return bg;
+  }
+  function closeSheet() { var b = $('#xSheet'); if (b) b.parentNode.removeChild(b); }
+
+  /* ===== 연락처 링크: 번호가 있으면 전화, 없으면 번호 입력 ===== */
+  var cards = document.querySelectorAll('.person-card');
+  function refreshLinks() {
+    for (var i = 0; i < cards.length; i++) {
+      var ph = clean(cfg.phones[i]);
+      cards[i].setAttribute('href', ph ? 'tel:' + ph : '#');
+    }
+  }
+  function numberSheet(i) {
+    var has = !!clean(cfg.phones[i]);
+    var b = openSheet(
+      '<h2>' + ROLES[i] + ' 전화번호</h2>' +
+      '<p>번호를 넣어 두면 누를 때 바로 전화가 걸려요.' + (has ? '' : ' 번호는 나중에 카드를 길게 누르면 바꿀 수 있어요.') + '</p>' +
+      '<input type="tel" id="xNum" inputmode="tel" placeholder="010-0000-0000" value="' + esc(cfg.phones[i] || '') + '">' +
+      '<button class="x-btn x-dark" id="xSave">저장</button>' +
+      (has ? '<button class="x-btn x-ghost" id="xDel">번호 지우기</button>' : '') +
+      '<button class="x-btn x-ghost" id="xClose">닫기</button>');
+    $('#xClose', b).onclick = closeSheet;
+    $('#xSave', b).onclick = function () {
+      var v = $('#xNum', b).value.trim();
+      if (clean(v).replace(/\+/g, '').length < 3) { toast('전화번호를 다시 확인해요.'); return; }
+      cfg.phones[i] = v; save(); refreshLinks(); closeSheet(); toast(ROLES[i] + ' 번호를 저장했어요.');
+    };
+    if (has) $('#xDel', b).onclick = function () { cfg.phones[i] = ''; save(); refreshLinks(); closeSheet(); };
+  }
+  Array.prototype.forEach.call(cards, function (a, i) {
+    var lp = null, fired = false;
+    a.setAttribute('data-i', i);
+    a.addEventListener('pointerdown', function () {
+      fired = false; clearTimeout(lp);
+      lp = setTimeout(function () { fired = true; numberSheet(i); }, 700);
+    });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { a.addEventListener(ev, function () { clearTimeout(lp); }); });
+    a.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    a.addEventListener('click', function (e) {
+      if (fired) { e.preventDefault(); fired = false; return; }
+      if (!clean(cfg.phones[i])) { e.preventDefault(); numberSheet(i); }
+    });
+  });
+  refreshLinks();
+
+  /* ===== GPS 현재 위치 ===== */
+  var pos = null, watchId = null;
+  function startWatch() {
+    if (!navigator.geolocation) { toast('이 폰에서는 위치를 쓸 수 없어요.'); return; }
+    if (watchId !== null) { try { navigator.geolocation.clearWatch(watchId); } catch (e) {} }
+    watchId = navigator.geolocation.watchPosition(function (p) {
+      pos = { lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy, t: Date.now() };
+    }, function () { /* 권한 거절·실패: 보낼 때 다시 시도 */ }, { enableHighAccuracy: true, maximumAge: 10000, timeout: 20000 });
+  }
+  function getPos() {
+    return new Promise(function (resolve) {
+      if (pos && Date.now() - pos.t < 30000) { resolve(pos); return; }
+      if (!navigator.geolocation) { resolve(pos); return; }
+      navigator.geolocation.getCurrentPosition(function (p) {
+        pos = { lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy, t: Date.now() };
+        resolve(pos);
+      }, function () { resolve(pos); }, { enableHighAccuracy: true, maximumAge: 0, timeout: 8000 });
+    });
+  }
+  startWatch();
+
+  /* ===== 보호자 알림 (ntfy.sh, 무료) ===== */
+  function push(title, message, priority, click) {
+    var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 8000);
+    var body = { topic: cfg.topic, title: title, message: message, priority: priority, tags: ['rotating_light'] };
+    if (click) body.click = click;
+    return fetch('https://ntfy.sh/', { method: 'POST', body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { clearTimeout(timer); return r.ok; })
+      .catch(function () { clearTimeout(timer); return false; });
+  }
+  function subUrl() { return 'https://ntfy.sh/' + cfg.topic; }
+
+  /* ===== 설정 (위치 배지를 누르면 열려요) ===== */
+  function settingsSheet() {
+    if (!cfg.topic) { cfg.topic = newTopic(); save(); }
+    var b = openSheet(
+      '<h2>보호자 설정</h2>' +
+      '<label>보호자 1 전화번호</label><input type="tel" id="xp0" inputmode="tel" placeholder="010-0000-0000" value="' + esc(cfg.phones[0]) + '">' +
+      '<label>보호자 2 전화번호</label><input type="tel" id="xp1" inputmode="tel" placeholder="010-0000-0000" value="' + esc(cfg.phones[1]) + '">' +
+      '<label>복지사 전화번호</label><input type="tel" id="xp2" inputmode="tel" placeholder="010-0000-0000" value="' + esc(cfg.phones[2]) + '">' +
+      '<label class="x-row"><input type="checkbox" id="xPrac"' + (cfg.practice ? ' checked' : '') + '> 연습 모드 (112 버튼이 안 나와요)</label>' +
+      '<label>보호자 알림 주소</label>' +
+      '<p>보호자 폰에서 이 주소를 열거나 ntfy 앱에 넣으면, 도움 요청이 올 때 위치와 함께 알림이 가요. 이 주소는 비밀이니 보호자에게만 알려요.</p>' +
+      '<div class="x-code" id="xUrl">' + esc(subUrl()) + '</div>' +
+      '<button class="x-btn x-green" id="xShare">보호자에게 주소 보내기</button>' +
+      '<button class="x-btn x-ghost" id="xTest">테스트 알림 보내기</button>' +
+      '<button class="x-btn x-ghost" id="xNew">새 주소 만들기</button>' +
+      '<button class="x-btn x-dark" id="xSaveAll">저장</button>' +
+      '<button class="x-btn x-ghost" id="xClose">닫기</button>');
+    function collect() {
+      for (var i = 0; i < 3; i++) cfg.phones[i] = $('#xp' + i, b).value.trim();
+      cfg.practice = $('#xPrac', b).checked; save(); refreshLinks();
+    }
+    $('#xClose', b).onclick = closeSheet;
+    $('#xSaveAll', b).onclick = function () { collect(); closeSheet(); toast('저장했어요.'); };
+    $('#xShare', b).onclick = function () {
+      var u = subUrl(), t = '긴급 도움 알림을 받으려면 이 주소를 열어 주세요: ' + u;
+      if (navigator.share) { navigator.share({ title: '긴급 도움 알림 주소', text: t, url: u }).catch(function () {}); }
+      else if (navigator.clipboard) { navigator.clipboard.writeText(u).then(function () { toast('주소를 복사했어요.'); }, function () { toast('주소를 길게 눌러 복사해요.'); }); }
+      else toast('주소를 길게 눌러 복사해요.');
+    };
+    $('#xTest', b).onclick = function () {
+      toast('테스트 알림을 보내는 중…');
+      push('테스트 알림', '긴급 도움 앱 테스트예요. 이 알림이 보이면 연결된 거예요.', 3).then(function (ok) { toast(ok ? '보냈어요. 보호자 폰을 확인해요.' : '못 보냈어요. 인터넷을 확인해요.'); });
+    };
+    $('#xNew', b).onclick = function () {
+      cfg.topic = newTopic(); save(); $('#xUrl', b).textContent = subUrl(); toast('새 주소를 만들었어요. 보호자에게 다시 알려요.');
+    };
+  }
+  var badge = $('.location-pill');
+  if (badge) {
+    badge.setAttribute('role', 'button');
+    badge.addEventListener('click', function () { startWatch(); settingsSheet(); });
+  }
+
+  /* ===== 도와줘요 버튼 (원래 시안의 꾹 누르기 동작 + 실제 전송) ===== */
+  var sosBtn = document.getElementById('sosBtn');
+  var holdFeedback = document.getElementById('holdFeedback');
+  var ringOuter = document.getElementById('ringOuter');
+  var holdTimer = null, countInterval = null, sending = false;
+
+  function resultSheet(ok, p, msg) {
+    var smsBtns = '';
+    for (var i = 0; i < 3; i++) {
+      var ph = clean(cfg.phones[i]);
+      if (ph) {
+        var sep = /iPhone|iPad|iPod/.test(navigator.userAgent) ? '&' : '?';
+        smsBtns += '<a class="x-btn x-green" href="sms:' + ph + sep + 'body=' + encodeURIComponent(msg) + '">' + ROLES[i] + '에게 문자로도 보내기</a>';
+      }
+    }
+    var title = ok ? (cfg.practice ? '연습 알림을 보냈어요' : '도움 요청을 보냈어요') : '알림을 못 보냈어요';
+    var desc = ok ? '보호자가 알림을 받으면 내 위치를 볼 수 있어요.' : '인터넷이 느려요. 아래 버튼으로 문자나 전화를 해요.';
+    if (!p) desc += ' 내 위치는 아직 못 찾았어요.';
+    openSheet(
+      '<h2>' + title + '</h2><p>' + desc + '</p>' + smsBtns +
+      (cfg.practice ? '' : '<a class="x-btn x-red" href="tel:112">112에 전화하기</a>') +
+      '<button class="x-btn x-ghost" id="xClose">닫기</button>');
+    $('#xClose').onclick = closeSheet;
+  }
+
+  function sendHelp() {
+    if (sending) return;
+    sending = true;
+    if (!cfg.topic) { cfg.topic = newTopic(); save(); }
+    getPos().then(function (p) {
+      var kakao = p ? 'https://map.kakao.com/link/map/' + encodeURIComponent('도움요청') + ',' + p.lat.toFixed(6) + ',' + p.lng.toFixed(6) : '';
+      var gmap = p ? 'https://maps.google.com/?q=' + p.lat.toFixed(6) + ',' + p.lng.toFixed(6) : '';
+      var msg = (cfg.practice ? '[연습] ' : '') + '긴급 도움 요청이에요.' +
+        (p ? '\n현재 위치 (오차 약 ' + Math.round(p.acc || 0) + 'm)\n' + kakao + '\n' + gmap : '\n위치를 못 찾았어요. 바로 전화해 주세요.');
+      return push(cfg.practice ? '[연습] 긴급 도움 요청' : '긴급 도움 요청', msg, cfg.practice ? 3 : 5, p ? kakao : undefined)
+        .then(function (ok) { sending = false; resultSheet(ok, p, msg); });
+    }).catch(function () { sending = false; });
+  }
+
+  function startHold(e) {
+    e.preventDefault();
+    if (sending) return;
+    sosBtn.classList.add('holding');
+    ringOuter.style.transform = 'scale(1.06)';
+    holdFeedback.classList.add('show');
+
+    var seconds = 3;
+    holdFeedback.textContent = seconds + '초 후 긴급 호출이 전송됩니다...';
+
+    countInterval = setInterval(function () {
+      seconds -= 1;
+      if (seconds > 0) holdFeedback.textContent = seconds + '초 후 긴급 호출이 전송됩니다...';
+    }, 1000);
+
+    holdTimer = setTimeout(function () {
+      clearInterval(countInterval);
+      holdFeedback.textContent = '긴급 도움 요청이 전송되었습니다!';
+      if (navigator.vibrate) navigator.vibrate([300, 100, 300]);
+      sendHelp();
+    }, 3000);
+  }
+
+  function cancelHold() {
+    sosBtn.classList.remove('holding');
+    ringOuter.style.transform = 'scale(1)';
+    clearTimeout(holdTimer);
+    clearInterval(countInterval);
+    holdFeedback.classList.remove('show');
+  }
+
+  sosBtn.addEventListener('mousedown', startHold);
+  sosBtn.addEventListener('touchstart', startHold, { passive: false });
+  sosBtn.addEventListener('mouseup', cancelHold);
+  sosBtn.addEventListener('mouseleave', cancelHold);
+  sosBtn.addEventListener('touchend', cancelHold);
+  sosBtn.addEventListener('touchcancel', cancelHold);
+  sosBtn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+})();
+</script>
+
+</body>
+</html>
